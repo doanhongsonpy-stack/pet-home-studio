@@ -1,9 +1,7 @@
 name: Bluesky Daily (4-6 Posts)
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "30 16 * * *"
+  workflow_dispatch:  # Triggered daily via cron-job.org
 
 permissions:
   contents: write

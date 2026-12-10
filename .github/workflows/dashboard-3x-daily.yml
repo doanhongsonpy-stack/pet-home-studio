@@ -1,9 +1,7 @@
 name: Dashboard Update 3x Daily (GA4 + Studio)
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "5 2,10,18 * * *"
+  workflow_dispatch:  # Triggered 3x/day via cron-job.org
 
 permissions:
   contents: write

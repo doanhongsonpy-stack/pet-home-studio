@@ -1,9 +1,7 @@
 name: Auto Reply Comments 4h
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "40 */4 * * *"
+  workflow_dispatch:  # Triggered every 4 hours via cron-job.org
 
 permissions:
   contents: write

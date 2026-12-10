@@ -1,9 +1,7 @@
 name: Web Health Monitor 2h
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "50 */2 * * *"
+  workflow_dispatch:  # Triggered every 2 hours via cron-job.org
 
 permissions:
   contents: write
