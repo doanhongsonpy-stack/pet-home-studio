@@ -14,6 +14,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 DATA_DIR = BASE_DIR / "data"
+ASSETS_DIR = BASE_DIR / "assets"
+FONTS_DIR = ASSETS_DIR / "fonts"
 TMP_DIR = BASE_DIR / "tmp"
 MODELS_DIR = BASE_DIR / "models"
 
@@ -33,7 +35,7 @@ DASHBOARD_DATA_JSON = DATA_DIR / "dashboard_data.json"
 WEB_HEALTH_JSON = DATA_DIR / "web_health.json"
 EHD_STATE_JSON = DATA_DIR / "ehd_state.json"
 
-for _d in (DATA_DIR, TMP_DIR, MODELS_DIR):
+for _d in (DATA_DIR, FONTS_DIR, TMP_DIR, MODELS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
 
