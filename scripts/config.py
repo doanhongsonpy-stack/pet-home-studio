@@ -33,7 +33,11 @@ BLUESKY_POSTED_JSON = DATA_DIR / "bluesky_posted.json"
 PINTEREST_POSTED_JSON = DATA_DIR / "pinterest_posted.json"
 DASHBOARD_DATA_JSON = DATA_DIR / "dashboard_data.json"
 WEB_HEALTH_JSON = DATA_DIR / "web_health.json"
+VISUAL_AUDIT_JSON = DATA_DIR / "visual_audit.json"
 EHD_STATE_JSON = DATA_DIR / "ehd_state.json"
+WEB_REPO_DIR = Path(
+    os.environ.get("WEB_REPO_DIR", str(BASE_DIR.parent / "doanhongsonpy-stack.github.io"))
+)
 
 for _d in (DATA_DIR, FONTS_DIR, TMP_DIR, MODELS_DIR):
     _d.mkdir(parents=True, exist_ok=True)

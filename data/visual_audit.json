@@ -1,0 +1,198 @@
+{
+  "checked_at": "2026-12-10T19:39:07.607Z",
+  "mode": "local",
+  "base_url": "local-static-server",
+  "status": "pass",
+  "totals": {
+    "pages_audited": 3,
+    "broken_images": 0,
+    "same_page_duplicate_images": 0,
+    "cross_page_duplicate_images": 0,
+    "fallback_images": 0,
+    "console_and_network_errors": 0,
+    "mobile_overflow_pages": 0
+  },
+  "cross_page_duplicate_images": [],
+  "screenshots": [
+    "tmp/visual_audit/home-desktop.png",
+    "tmp/visual_audit/home-desktop-scroll.png",
+    "tmp/visual_audit/home-mobile.png",
+    "tmp/visual_audit/latest-1-desktop.png",
+    "tmp/visual_audit/latest-1-mobile.png",
+    "tmp/visual_audit/latest-2-desktop.png",
+    "tmp/visual_audit/latest-2-mobile.png"
+  ],
+  "pages": [
+    {
+      "label": "homepage",
+      "path": "/",
+      "url": "http://127.0.0.1:56732/",
+      "flag_reasons": [],
+      "http_status": 200,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "title": "Cozy Home Dispatch — U.S. Pet Care, Vet Alerts & Home Living",
+          "total_images": 11,
+          "image_paths": [
+            "/assets/images/a76c86.jpg",
+            "/assets/images/d49622.jpg",
+            "/assets/images/aa66cf.jpg",
+            "/assets/images/ebaf54.jpg",
+            "/assets/images/4e4b2e.jpg",
+            "/assets/images/7b3081.jpg",
+            "/assets/images/1f5adc.jpg",
+            "/assets/images/9f7fae.jpg",
+            "/assets/images/997c5a.jpg",
+            "/assets/images/0f3a0f.jpg",
+            "/assets/images/02e64b.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 1440,
+            "clientWidth": 1440,
+            "offending_elements": []
+          }
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "title": "Cozy Home Dispatch — U.S. Pet Care, Vet Alerts & Home Living",
+          "total_images": 11,
+          "image_paths": [
+            "/assets/images/a76c86.jpg",
+            "/assets/images/d49622.jpg",
+            "/assets/images/aa66cf.jpg",
+            "/assets/images/ebaf54.jpg",
+            "/assets/images/4e4b2e.jpg",
+            "/assets/images/7b3081.jpg",
+            "/assets/images/1f5adc.jpg",
+            "/assets/images/9f7fae.jpg",
+            "/assets/images/997c5a.jpg",
+            "/assets/images/0f3a0f.jpg",
+            "/assets/images/02e64b.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "offending_elements": []
+          }
+        }
+      },
+      "screenshots": [
+        "tmp/visual_audit/home-desktop.png",
+        "tmp/visual_audit/home-desktop-scroll.png",
+        "tmp/visual_audit/home-mobile.png"
+      ]
+    },
+    {
+      "label": "latest_1",
+      "path": "/articles/winter-de-icer-holiday-food-alert-dogs-cats-december-95707b.html",
+      "url": "http://127.0.0.1:56732/articles/winter-de-icer-holiday-food-alert-dogs-cats-december-95707b.html",
+      "flag_reasons": [],
+      "http_status": 200,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "title": "Winter De-Icer & Holiday Food Alert: Protecting U.S. Dogs and Cats in December | Cozy Home Dispatch",
+          "total_images": 4,
+          "image_paths": [
+            "/assets/images/a76c86.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 1440,
+            "clientWidth": 1440,
+            "offending_elements": []
+          }
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "title": "Winter De-Icer & Holiday Food Alert: Protecting U.S. Dogs and Cats in December | Cozy Home Dispatch",
+          "total_images": 4,
+          "image_paths": [
+            "/assets/images/a76c86.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "offending_elements": []
+          }
+        }
+      },
+      "screenshots": [
+        "tmp/visual_audit/latest-1-desktop.png",
+        "tmp/visual_audit/latest-1-mobile.png"
+      ]
+    },
+    {
+      "label": "latest_2",
+      "path": "/articles/washable-dog-paw-washers-mudroom-mats-rainy-seasons-c1e591.html",
+      "url": "http://127.0.0.1:56732/articles/washable-dog-paw-washers-mudroom-mats-rainy-seasons-c1e591.html",
+      "flag_reasons": [],
+      "http_status": 200,
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "title": "Best Washable Dog Paw Washers and Mudroom Mats for Rainy U.S. Seasons | Cozy Home Dispatch",
+          "total_images": 4,
+          "image_paths": [
+            "/assets/images/d49622.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 1440,
+            "clientWidth": 1440,
+            "offending_elements": []
+          }
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "title": "Best Washable Dog Paw Washers and Mudroom Mats for Rainy U.S. Seasons | Cozy Home Dispatch",
+          "total_images": 4,
+          "image_paths": [
+            "/assets/images/d49622.jpg"
+          ],
+          "broken_images": [],
+          "duplicate_images": [],
+          "fallback_images": [],
+          "horizontal_overflow": {
+            "overflow": false,
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "offending_elements": []
+          }
+        }
+      },
+      "screenshots": [
+        "tmp/visual_audit/latest-2-desktop.png",
+        "tmp/visual_audit/latest-2-mobile.png"
+      ]
+    }
+  ]
+}

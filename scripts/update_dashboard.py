@@ -13,6 +13,7 @@ from config import (
     DATA_DIR,
     PINTEREST_POSTED_JSON,
     POSTED_HISTORY_JSON,
+    VISUAL_AUDIT_JSON,
     WINNING_STRATEGY_JSON,
     load_json,
     save_json,
@@ -48,6 +49,19 @@ def update_dashboard(notify: bool = False) -> Dict[str, Any]:
         )
 
     ga4 = fetch_ga4_summary()
+    visual_report = load_json(VISUAL_AUDIT_JSON, {})
+    visual_qa = None
+    if isinstance(visual_report, dict) and visual_report:
+        totals = visual_report.get("totals") or {}
+        visual_qa = {
+            "checked_at": visual_report.get("checked_at", ""),
+            "status": visual_report.get("status", "unknown"),
+            "pages_audited": int(totals.get("pages_audited", 0)),
+            "broken_images": int(totals.get("broken_images", 0)),
+            "fallback_images": int(totals.get("fallback_images", 0)),
+            "console_and_network_errors": int(totals.get("console_and_network_errors", 0)),
+            "mobile_overflow_pages": int(totals.get("mobile_overflow_pages", 0)),
+        }
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "summary": {
@@ -60,6 +74,8 @@ def update_dashboard(notify: bool = False) -> Dict[str, Any]:
         "channels": ch_rows,
         "ga4": ga4,
     }
+    if visual_qa is not None:
+        payload["visual_qa"] = visual_qa
     save_json(DASHBOARD_DATA_JSON, payload)
 
     if notify:

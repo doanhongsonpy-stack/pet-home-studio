@@ -1,5 +1,60 @@
 {
-  "checked_at": null,
-  "overall_status": "unknown",
-  "endpoints": []
+  "checked_at": "2026-12-10T19:39:30Z",
+  "overall_status": "healthy",
+  "endpoints": [
+    {
+      "url": "https://cozyhomedispatch.com/",
+      "status_code": 200,
+      "latency_ms": 803,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/pet.html",
+      "status_code": 200,
+      "latency_ms": 763,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/home.html",
+      "status_code": 200,
+      "latency_ms": 756,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/sitemap.xml",
+      "status_code": 200,
+      "latency_ms": 812,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/news-sitemap.xml",
+      "status_code": 200,
+      "latency_ms": 807,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/feed.xml",
+      "status_code": 200,
+      "latency_ms": 807,
+      "ok": true
+    },
+    {
+      "url": "https://cozyhomedispatch.com/data/news.json",
+      "status_code": 200,
+      "latency_ms": 755,
+      "ok": true
+    }
+  ],
+  "visual_qa": {
+    "checked_at": "2026-12-10T19:39:07.607Z",
+    "mode": "local",
+    "status": "pass",
+    "pages_audited": 3,
+    "broken_images": 0,
+    "same_page_duplicate_images": 0,
+    "cross_page_duplicate_images": 0,
+    "fallback_images": 0,
+    "console_and_network_errors": 0,
+    "mobile_overflow_pages": 0
+  }
 }
