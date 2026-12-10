@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:08:33Z",
+  "generated_at": "2026-12-10T20:14:43Z",
   "summary": {
     "total_reels_posted": 0,
     "total_photo_posts": 0,
@@ -9,8 +9,8 @@
   },
   "channels": [
     {
-      "code": "phd",
-      "name": "Paws & Home Daily",
+      "code": "chd",
+      "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
       "posts_count": 0,
@@ -18,7 +18,7 @@
     },
     {
       "code": "dpa",
-      "name": "Dog Parent Alert",
+      "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
       "posts_count": 0,
@@ -26,7 +26,7 @@
     },
     {
       "code": "cci",
-      "name": "Cat Care Insider",
+      "name": "Cat Home Insider",
       "mode": "reel",
       "voice": "af_bella",
       "posts_count": 0,
@@ -50,7 +50,7 @@
     },
     {
       "code": "ehd",
-      "name": "Everyday Home Dispatch",
+      "name": "Everyday Cozy Living",
       "mode": "photo_post",
       "voice": null,
       "posts_count": 0,
@@ -74,6 +74,18 @@
     "us_states": [],
     "utm_channels": []
   },
+  "goatcounter": {
+    "status": "unconfigured",
+    "site": "son",
+    "live_url": "https://son.goatcounter.com/",
+    "visits_7d": 0,
+    "pageviews_7d": 0,
+    "daily": [],
+    "countries": [],
+    "devices": [],
+    "referrers": [],
+    "top_pages": []
+  },
   "ehd_state": {
     "warmup_started_at": null,
     "website_unlocked": false,
@@ -84,31 +96,119 @@
     "updated_at": null,
     "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
     "channels": {
-      "phd": {
+      "chd": {
         "preferred_layout": "split_headline",
         "hook_style": "question",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [
+          "pet safety",
+          "home reset",
+          "cleaning checklist"
+        ],
         "avg_retention_pct": 0.0
       },
       "dpa": {
         "preferred_layout": "alert_banner",
         "hook_style": "urgent_tip",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [
+          "dog safety",
+          "paw care",
+          "recall alert"
+        ],
         "avg_retention_pct": 0.0
       },
       "cci": {
         "preferred_layout": "caption_card",
         "hook_style": "curiosity",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [
+          "indoor cat",
+          "litter odor",
+          "feline hydration"
+        ],
         "avg_retention_pct": 0.0
       },
       "cch": {
         "preferred_layout": "checklist_overlay",
         "hook_style": "number_list",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [
+          "pet hair",
+          "odor removal",
+          "floor care"
+        ],
         "avg_retention_pct": 0.0
       },
       "skl": {
         "preferred_layout": "split_headline",
         "hook_style": "myth_buster",
+        "best_hours_utc": [
+          14,
+          18,
+          22,
+          2
+        ],
+        "winning_topics": [
+          "kitchen appliance",
+          "pantry organization",
+          "energy saving"
+        ],
         "avg_retention_pct": 0.0
+      },
+      "ehd": {
+        "caption_style": "practical_checklist",
+        "hook_angle": "relatable_question",
+        "best_hours_utc": [
+          14,
+          22
+        ],
+        "winning_topics": [
+          "daily routine",
+          "cozy home",
+          "pet care"
+        ],
+        "avg_engagement": 0.0
       }
+    },
+    "bluesky": {
+      "updated_at": null,
+      "winning_angles": [
+        "actionable_tip",
+        "safety_alert",
+        "myth_buster"
+      ],
+      "best_hashtags": [
+        "#PetSafety",
+        "#HomeTips",
+        "#CleanHome"
+      ],
+      "top_categories": [
+        "pet",
+        "home"
+      ],
+      "hook_template": "Quick U.S. check: {hook_detail}",
+      "avg_score": 0.0
     }
   },
   "daily_studio": [
