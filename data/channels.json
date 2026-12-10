@@ -3,19 +3,19 @@
   "domain": "cozyhomedispatch.com",
   "channels": [
     {
-      "code": "phd",
-      "name": "Paws & Home Daily",
+      "code": "chd",
+      "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
       "categories": ["pet", "home"],
       "niche": "General US family pet care & home dispatch",
-      "page_id_env": "FB_PAGE_ID_PHD",
-      "utm_source": "fb_reel_phd",
+      "page_id_env": "FB_PAGE_ID_CHD",
+      "utm_source": "fb_reel_chd",
       "enabled": true
     },
     {
       "code": "dpa",
-      "name": "Dog Parent Alert",
+      "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
       "categories": ["pet"],
@@ -26,14 +26,14 @@
     },
     {
       "code": "cci",
-      "name": "Cat Care Insider",
+      "name": "Cat Home Insider",
       "mode": "reel",
       "voice": "af_bella",
       "categories": ["pet"],
       "niche": "Indoor cat behavior, hydration, litter & feline supplies",
       "page_id_env": "FB_PAGE_ID_CCI",
       "utm_source": "fb_reel_cci",
-      "enabled": true
+      "enabled": false
     },
     {
       "code": "cch",
@@ -59,7 +59,7 @@
     },
     {
       "code": "ehd",
-      "name": "Everyday Home Dispatch",
+      "name": "Everyday Cozy Living",
       "mode": "photo_post",
       "voice": null,
       "categories": ["home", "pet"],
@@ -68,7 +68,7 @@
       "page_token_env": "FB_PAGE_TOKEN_EHD",
       "utm_source": "fb_photo_ehd",
       "warmup_days": 7,
-      "enabled": true
+      "enabled": false
     }
   ]
 }

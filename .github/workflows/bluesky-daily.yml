@@ -1,7 +1,9 @@
-name: Bluesky Daily (4-6 Posts)
+name: Bluesky Daily (6 Staggered Posts)
 
 on:
-  workflow_dispatch:  # Triggered daily via cron-job.org
+  workflow_dispatch:
+  schedule:
+    - cron: "15 13,16,19,22,1,4 * * *"
 
 permissions:
   contents: write
@@ -32,6 +34,12 @@ jobs:
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BLUESKY_POSTS_PER_RUN: "1"
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           NEWS_FEED_JSON_URL: https://cozyhomedispatch.com/data/news.json
         run: python scripts/post_bluesky.py
 

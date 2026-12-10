@@ -1,11 +1,11 @@
-"""4x/day Reels automation pipeline across 5 Kokoro-ONNX Facebook Fanpages."""
+"""4x/day Reels automation pipeline across enabled Kokoro-ONNX Facebook Fanpages."""
 
 from __future__ import annotations
 
 import hashlib
 import os
 from datetime import datetime, timezone
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import requests
 
@@ -35,7 +35,44 @@ def _fetch_latest_news() -> List[Dict[str, Any]]:
     return resp.json().get("articles", [])
 
 
-def run_reels_pipeline(max_channels_per_run: int = 2) -> int:
+def _resolve_page_id(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("page_id_env", "")
+    pid = os.environ.get(env_name, "").strip()
+    if not pid and ch.get("code") == "chd":
+        pid = os.environ.get("FB_PAGE_ID_PHD", "").strip()
+    return pid
+
+
+def _pick_candidate_article(
+    articles: List[Dict[str, Any]],
+    allowed_cats: set[str],
+    posted_keys: set[tuple[Any, Any]],
+    code: str,
+    winning_topics: List[str],
+) -> Optional[Dict[str, Any]]:
+    fresh = [
+        a
+        for a in articles
+        if a.get("category") in allowed_cats and (code, a.get("id")) not in posted_keys
+    ]
+    if not fresh:
+        return None
+    topics_lower = [t.lower().strip() for t in (winning_topics or []) if str(t).strip()]
+    if topics_lower:
+        scored: List[tuple[int, int, Dict[str, Any]]] = []
+        for idx, art in enumerate(fresh):
+            hay = f"{art.get('title', '')} {art.get('excerpt', '')}".lower()
+            hits = sum(1 for kw in topics_lower if kw in hay)
+            scored.append((hits, -idx, art))
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        return scored[0][2]
+    return fresh[0]
+
+
+def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
+    if max_channels_per_run is None:
+        max_channels_per_run = int(os.environ.get("MAX_CHANNELS_PER_RUN", "4"))
+
     channels_cfg = load_json(CHANNELS_JSON, {}).get("channels", [])
     strategy = load_json(WINNING_STRATEGY_JSON, {}).get("channels", {})
     history: List[Dict[str, Any]] = load_json(POSTED_HISTORY_JSON, [])
@@ -60,25 +97,25 @@ def run_reels_pipeline(max_channels_per_run: int = 2) -> int:
             break
 
         code = ch["code"]
-        page_id = os.environ.get(ch.get("page_id_env", ""), "").strip()
-        allowed_cats = set(ch.get("categories", ["pet", "home"]))
-        candidate = next(
-            (
-                a
-                for a in articles
-                if a.get("category") in allowed_cats and (code, a.get("id")) not in posted_keys
-            ),
-            None,
-        )
-        if not candidate:
+        page_id = _resolve_page_id(ch)
+        if not page_id:
+            print(f"[auto_pipeline] Skipping {code}: missing {ch.get('page_id_env')} env var.")
             continue
 
         ch_strat = strategy.get(code, {})
         preferred_layout = ch_strat.get("preferred_layout") or LAYOUT_STYLES[idx % len(LAYOUT_STYLES)]
         hook_style = ch_strat.get("hook_style", "question")
+        winning_topics = ch_strat.get("winning_topics", [])
+
+        allowed_cats = set(ch.get("categories", ["pet", "home"]))
+        candidate = _pick_candidate_article(articles, allowed_cats, posted_keys, code, winning_topics)
+        if not candidate:
+            print(f"[auto_pipeline] No unposted article left for {code}.")
+            continue
 
         prompt = f"""Create a 35-second U.S. Facebook Reel script for page "{ch['name']}" ({ch['niche']}).
 Hook style: {hook_style}
+Winning topic angles for this page: {', '.join(winning_topics) if winning_topics else ch['niche']}
 Article Title: {candidate['title']}
 Article Summary: {candidate.get('excerpt', '')}
 
@@ -117,27 +154,55 @@ Return strictly JSON:
             )
 
             post_id = ""
+            video_id = ""
+            permalink_url = ""
+            comment_id = ""
             if fb.is_configured() and page_id:
-                upload_res = fb.upload_reel(page_id, str(reel_mp4), script_data["post_caption"])
-                post_id = str(upload_res.get("data", {}).get("id") or upload_res.get("id") or "")
+                upload_res = fb.upload_reel(
+                    page_id,
+                    str(reel_mp4),
+                    script_data["post_caption"],
+                    title=script_data.get("hook_text", ""),
+                )
+                video_id = str(upload_res.get("video_id") or "")
+                post_id = str(
+                    upload_res.get("post_id")
+                    or upload_res.get("data", {}).get("id")
+                    or upload_res.get("id")
+                    or ""
+                )
+                permalink_url = str(upload_res.get("permalink_url") or "")
+
                 if post_id:
                     utm_url = build_utm_article_url(
                         candidate["url"], ch["utm_source"], f"reel_{job_id}"
                     )
-                    fb.post_first_comment_utm(
+                    c_res = fb.post_first_comment_utm(
                         page_id=page_id,
                         post_id=post_id,
                         message=f"Read the full checklist & safety guide here: {utm_url}",
                     )
+                    comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
+                    print(
+                        f"[auto_pipeline] Published {code}: post={format_composite_post_id(page_id, post_id)} "
+                        f"comment_id={comment_id or 'ok'}"
+                    )
 
+            now_dt = datetime.now(timezone.utc)
             history.append(
                 {
                     "channel": code,
                     "mode": "reel",
                     "article_id": candidate["id"],
+                    "article_title": candidate.get("title", ""),
                     "layout": preferred_layout,
+                    "hook_style": hook_style,
+                    "posted_hour_utc": now_dt.hour,
+                    "video_id": video_id,
                     "composite_post_id": format_composite_post_id(page_id, post_id) if post_id else "",
-                    "posted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "comment_id": comment_id,
+                    "permalink_url": permalink_url,
+                    "posted_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )
             posted_keys.add((code, candidate["id"]))

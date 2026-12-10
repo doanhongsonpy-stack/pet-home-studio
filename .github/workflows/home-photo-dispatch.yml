@@ -38,8 +38,7 @@ jobs:
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_ENTITY_ID: ${{ secrets.COMPOSIO_ENTITY_ID }}
-          COMPOSIO_FB_CONNECTION_ID: ${{ secrets.COMPOSIO_FB_CONNECTION_ID }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'facebook_otiant-prest' }}
           FB_PAGE_ID_EHD: ${{ secrets.FB_PAGE_ID_EHD }}
           FB_PAGE_TOKEN_EHD: ${{ secrets.FB_PAGE_TOKEN_EHD }}
           SITE_URL: https://cozyhomedispatch.com

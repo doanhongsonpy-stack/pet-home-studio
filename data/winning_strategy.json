@@ -2,10 +2,55 @@
   "updated_at": null,
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
-    "phd": { "preferred_layout": "split_headline", "hook_style": "question", "avg_retention_pct": 0.0 },
-    "dpa": { "preferred_layout": "alert_banner", "hook_style": "urgent_tip", "avg_retention_pct": 0.0 },
-    "cci": { "preferred_layout": "caption_card", "hook_style": "curiosity", "avg_retention_pct": 0.0 },
-    "cch": { "preferred_layout": "checklist_overlay", "hook_style": "number_list", "avg_retention_pct": 0.0 },
-    "skl": { "preferred_layout": "split_headline", "hook_style": "myth_buster", "avg_retention_pct": 0.0 }
+    "chd": {
+      "preferred_layout": "split_headline",
+      "hook_style": "question",
+      "best_hours_utc": [14, 18, 22, 2],
+      "winning_topics": ["pet safety", "home reset", "cleaning checklist"],
+      "avg_retention_pct": 0.0
+    },
+    "dpa": {
+      "preferred_layout": "alert_banner",
+      "hook_style": "urgent_tip",
+      "best_hours_utc": [14, 18, 22, 2],
+      "winning_topics": ["dog safety", "paw care", "recall alert"],
+      "avg_retention_pct": 0.0
+    },
+    "cci": {
+      "preferred_layout": "caption_card",
+      "hook_style": "curiosity",
+      "best_hours_utc": [14, 18, 22, 2],
+      "winning_topics": ["indoor cat", "litter odor", "feline hydration"],
+      "avg_retention_pct": 0.0
+    },
+    "cch": {
+      "preferred_layout": "checklist_overlay",
+      "hook_style": "number_list",
+      "best_hours_utc": [14, 18, 22, 2],
+      "winning_topics": ["pet hair", "odor removal", "floor care"],
+      "avg_retention_pct": 0.0
+    },
+    "skl": {
+      "preferred_layout": "split_headline",
+      "hook_style": "myth_buster",
+      "best_hours_utc": [14, 18, 22, 2],
+      "winning_topics": ["kitchen appliance", "pantry organization", "energy saving"],
+      "avg_retention_pct": 0.0
+    },
+    "ehd": {
+      "caption_style": "practical_checklist",
+      "hook_angle": "relatable_question",
+      "best_hours_utc": [14, 22],
+      "winning_topics": ["daily routine", "cozy home", "pet care"],
+      "avg_engagement": 0.0
+    }
+  },
+  "bluesky": {
+    "updated_at": null,
+    "winning_angles": ["actionable_tip", "safety_alert", "myth_buster"],
+    "best_hashtags": ["#PetSafety", "#HomeTips", "#CleanHome"],
+    "top_categories": ["pet", "home"],
+    "hook_template": "Quick U.S. check: {hook_detail}",
+    "avg_score": 0.0
   }
 }

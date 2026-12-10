@@ -1,15 +1,31 @@
-"""Automated 4h Page Comment Reply: paginated FACEBOOK_LIST_MANAGED_PAGES (limit=100) + sentiment filter."""
+"""Automated 4h Page Comment Reply: paginated FACEBOOK_LIST_MANAGED_PAGES (limit=100) + channel filter + sentiment filter."""
 
 from __future__ import annotations
 
+import os
 from datetime import datetime, timezone
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Set
 
 from composio_fb import ComposioFacebookClient
-from config import DATA_DIR, load_json, save_json
+from config import CHANNELS_JSON, DATA_DIR, load_json, save_json
 from gemini_client import GeminiClient
 
 REPLIED_LOG_JSON = DATA_DIR / "replied_comments.json"
+
+
+def _allowed_page_ids() -> Set[str]:
+    channels = load_json(CHANNELS_JSON, {}).get("channels", [])
+    allowed: Set[str] = set()
+    for ch in channels:
+        if not ch.get("enabled"):
+            continue
+        env_name = ch.get("page_id_env", "")
+        pid = os.environ.get(env_name, "").strip()
+        if not pid and ch.get("code") == "chd":
+            pid = os.environ.get("FB_PAGE_ID_PHD", "").strip()
+        if pid:
+            allowed.add(pid)
+    return allowed
 
 
 def run_auto_reply() -> int:
@@ -19,8 +35,14 @@ def run_auto_reply() -> int:
         print("[auto_reply] Missing COMPOSIO_API_KEY or Gemini API keys; skipping.")
         return 0
 
-    # Mandatory Guard: paginated call with limit=100 + after_cursor loop
-    pages = fb.list_managed_pages_paginated()
+    allowed_ids = _allowed_page_ids()
+    if not allowed_ids:
+        print("[auto_reply] No enabled FB_PAGE_ID_* configured in environment; skipping safely.")
+        return 0
+
+    # Mandatory Guard: paginated call with limit=100 + after cursor loop, filtered to active system pages
+    all_pages = fb.list_managed_pages_paginated()
+    pages = [p for p in all_pages if str(p.get("id") or "") in allowed_ids]
     replied_ids: List[str] = load_json(REPLIED_LOG_JSON, [])
     seen = set(replied_ids)
     replies_sent = 0
@@ -32,11 +54,9 @@ def run_auto_reply() -> int:
             continue
 
         try:
-            posts_res = fb.execute_action(
-                "FACEBOOK_GET_PAGE_POSTS", {"page_id": page_id, "limit": 10}
-            )
-            posts = posts_res.get("data", {}).get("data") or []
-        except Exception:
+            posts = fb.get_page_posts(page_id=page_id, limit=10)
+        except Exception as exc:
+            print(f"[auto_reply] Failed listing posts for {page_id}: {exc}")
             continue
 
         for post in posts:
@@ -44,11 +64,7 @@ def run_auto_reply() -> int:
             if not post_id:
                 continue
             try:
-                c_res = fb.execute_action(
-                    "FACEBOOK_GET_POST_COMMENTS",
-                    {"object_id": post_id, "page_id": page_id, "limit": 25},
-                )
-                comments = c_res.get("data", {}).get("data") or []
+                comments = fb.get_post_comments(page_id=page_id, post_id=post_id, limit=25)
             except Exception:
                 continue
 
@@ -87,7 +103,7 @@ Return JSON:
 
     save_json(REPLIED_LOG_JSON, replied_ids[-5000:])
     print(
-        f"[auto_reply] Scanned {len(pages)} managed pages at {datetime.now(timezone.utc).isoformat()}; "
+        f"[auto_reply] Scanned {len(pages)}/{len(all_pages)} active pages at {datetime.now(timezone.utc).isoformat()}; "
         f"sent {replies_sent} replies."
     )
     return replies_sent

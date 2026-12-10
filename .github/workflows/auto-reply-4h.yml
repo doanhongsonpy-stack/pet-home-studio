@@ -1,7 +1,9 @@
 name: Auto Reply Comments 4h
 
 on:
-  workflow_dispatch:  # Triggered every 4 hours via cron-job.org
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13,17,21,1 * * *"
 
 permissions:
   contents: write
@@ -36,8 +38,14 @@ jobs:
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_ENTITY_ID: ${{ secrets.COMPOSIO_ENTITY_ID }}
-          COMPOSIO_FB_CONNECTION_ID: ${{ secrets.COMPOSIO_FB_CONNECTION_ID }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT || 'facebook_otiant-prest' }}
+          FB_PAGE_ID_CHD: ${{ secrets.FB_PAGE_ID_CHD }}
+          FB_PAGE_ID_PHD: ${{ secrets.FB_PAGE_ID_PHD }}
+          FB_PAGE_ID_DPA: ${{ secrets.FB_PAGE_ID_DPA }}
+          FB_PAGE_ID_CCI: ${{ secrets.FB_PAGE_ID_CCI }}
+          FB_PAGE_ID_CCH: ${{ secrets.FB_PAGE_ID_CCH }}
+          FB_PAGE_ID_SKL: ${{ secrets.FB_PAGE_ID_SKL }}
+          FB_PAGE_ID_EHD: ${{ secrets.FB_PAGE_ID_EHD }}
         run: python scripts/auto_reply.py
 
       - name: Safe Git Push (studio-data-write)
