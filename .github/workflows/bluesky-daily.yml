@@ -1,4 +1,4 @@
-name: Bluesky Daily (6 Staggered Posts)
+name: Bluesky & Telegram Daily (6 Staggered Posts)
 
 on:
   workflow_dispatch:
@@ -30,18 +30,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run post_bluesky.py
+      - name: Run post_bluesky.py & post_telegram.py
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BLUESKY_POSTS_PER_RUN: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_POSTS_PER_RUN: "1"
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
           GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3-flash-preview' }}
           NEWS_FEED_JSON_URL: https://cozyhomedispatch.com/data/news.json
-        run: python scripts/post_bluesky.py
+        run: |
+          python scripts/post_bluesky.py
+          python scripts/post_telegram.py
 
       - name: Safe Git Push (studio-data-write)
         run: |
@@ -53,6 +58,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(bluesky): update bluesky posted log"
+          git commit -m "chore(social): update bluesky & telegram posted logs"
           git pull --rebase -X ours origin main
           git push origin main
