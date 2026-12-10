@@ -177,15 +177,18 @@ Return strictly JSON:
                     utm_url = build_utm_article_url(
                         candidate["url"], ch["utm_source"], f"reel_{job_id}"
                     )
-                    c_res = fb.post_first_comment_utm(
-                        page_id=page_id,
-                        post_id=post_id,
-                        message=f"Read the full checklist & safety guide here: {utm_url}",
-                    )
-                    comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
+                    try:
+                        c_res = fb.post_first_comment_utm(
+                            page_id=page_id,
+                            post_id=post_id,
+                            message=f"Read the full checklist & safety guide here: {utm_url}",
+                        )
+                        comment_id = str(c_res.get("id") or c_res.get("comment_id") or "")
+                    except Exception as c_exc:
+                        print(f"[auto_pipeline] First comment warning for {code}: {c_exc}")
                     print(
                         f"[auto_pipeline] Published {code}: post={format_composite_post_id(page_id, post_id)} "
-                        f"comment_id={comment_id or 'ok'}"
+                        f"comment_id={comment_id or 'pending'}"
                     )
 
             now_dt = datetime.now(timezone.utc)

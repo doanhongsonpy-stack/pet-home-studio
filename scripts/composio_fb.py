@@ -233,22 +233,25 @@ class ComposioFacebookClient:
 
         post_id = ""
         permalink_url = ""
-        for _ in range(4):
+        for attempt in range(12):
             try:
                 info = requests.get(
                     f"{FB_GRAPH_BASE}/{video_id}",
-                    params={"fields": "post_id,permalink_url", "access_token": page_token},
+                    params={"fields": "post_id,permalink_url,status", "access_token": page_token},
                     timeout=20,
                 )
                 if info.ok:
                     ij = info.json()
-                    post_id = str(ij.get("post_id") or "")
-                    permalink_url = str(ij.get("permalink_url") or "")
-                    if post_id:
+                    post_id = str(ij.get("post_id") or post_id or "")
+                    permalink_url = str(ij.get("permalink_url") or permalink_url or "")
+                    pub_status = (
+                        (ij.get("status") or {}).get("publishing_phase", {}).get("status", "")
+                    )
+                    if post_id and (pub_status == "complete" or (not pub_status and attempt >= 4)):
                         break
             except Exception:
                 pass
-            time.sleep(4)
+            time.sleep(5)
 
         resolved_id = post_id or video_id
         return {
@@ -280,7 +283,7 @@ class ComposioFacebookClient:
         """Post first comment using composite '{page_id}_{post_id}' so Author badge & blue card render."""
         composite_id = format_composite_post_id(page_id, post_id)
         last_exc: Optional[Exception] = None
-        for attempt in range(2):
+        for delay in (5, 10, 15, 20, 0):
             try:
                 return self.execute_action(
                     "FACEBOOK_CREATE_COMMENT",
@@ -292,8 +295,8 @@ class ComposioFacebookClient:
                 )
             except Exception as exc:
                 last_exc = exc
-                if attempt == 0:
-                    time.sleep(5)
+                if delay:
+                    time.sleep(delay)
 
         page_token = self.get_page_access_token(page_id)
         if page_token:

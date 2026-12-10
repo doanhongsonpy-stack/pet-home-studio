@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-cafcdc0c",
+    "article_title": "Protecting Ancient Oaks: Bringing the Spirit of Old-Growth Forests Home",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 20,
+    "video_id": "3293743117487044",
+    "composite_post_id": "1482554574945279_122097150567581730",
+    "comment_id": "122097150567581730_3278726268979840",
+    "permalink_url": "https://www.facebook.com/reel/3293743117487044/",
+    "posted_at": "2026-12-10T20:18:14Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-f988dfc0",
+    "article_title": "Holiday Wildlife Gifts: Keeping Your Backyard and Pets Safe This Season",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 20,
+    "video_id": "1884339826351784",
+    "composite_post_id": "1453603421175844_122100238401577241",
+    "comment_id": "122100238401577241_1127140500322054",
+    "permalink_url": "https://www.facebook.com/reel/1884339826351784/",
+    "posted_at": "2026-12-10T20:18:20Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-cafcdc0c",
+    "article_title": "Protecting Ancient Oaks: Bringing the Spirit of Old-Growth Forests Home",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 20,
+    "video_id": "1869226030938586",
+    "composite_post_id": "1474187715782270_122096756685582136",
+    "comment_id": "122096756685582136_1052854874500491",
+    "permalink_url": "https://www.facebook.com/reel/1869226030938586/",
+    "posted_at": "2026-12-10T20:18:30Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-cafcdc0c",
+    "article_title": "Protecting Ancient Oaks: Bringing the Spirit of Old-Growth Forests Home",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 20,
+    "video_id": "1873796857265976",
+    "composite_post_id": "1412863101919331_122106221235570775",
+    "comment_id": "122106221235570775_2293375994728267",
+    "permalink_url": "https://www.facebook.com/reel/1873796857265976/",
+    "posted_at": "2026-12-10T20:18:36Z"
+  }
+]
