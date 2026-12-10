@@ -21,6 +21,7 @@ from config import (
     send_telegram_alert,
 )
 from fetch_ga4_metrics import fetch_ga4_summary
+from fetch_goatcounter import fetch_goatcounter_summary
 
 
 def _extract_date(iso_str: Any) -> str:
@@ -166,6 +167,7 @@ def update_dashboard(notify: bool = False) -> Dict[str, Any]:
         )
 
     ga4 = fetch_ga4_summary()
+    gc = fetch_goatcounter_summary()
     visual_report = load_json(VISUAL_AUDIT_JSON, {})
     visual_qa = None
     if isinstance(visual_report, dict) and visual_report:
@@ -191,6 +193,7 @@ def update_dashboard(notify: bool = False) -> Dict[str, Any]:
         },
         "channels": ch_rows,
         "ga4": ga4,
+        "goatcounter": gc,
         "ehd_state": ehd_state if isinstance(ehd_state, dict) else {},
         "strategy": strategy_full if isinstance(strategy_full, dict) else {},
         "daily_studio": _build_daily_studio(history, pins, bsky, days=14),
