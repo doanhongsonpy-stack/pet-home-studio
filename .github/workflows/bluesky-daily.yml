@@ -1,0 +1,52 @@
+name: Bluesky Daily (4-6 Posts)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 16 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-data-write
+  cancel-in-progress: false
+
+jobs:
+  post-bluesky:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run post_bluesky.py
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NEWS_FEED_JSON_URL: https://cozyhomedispatch.com/data/news.json
+        run: python scripts/post_bluesky.py
+
+      - name: Safe Git Push (studio-data-write)
+        run: |
+          rm -rf scripts/__pycache__
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(bluesky): update bluesky posted log"
+          git pull --rebase -X ours origin main
+          git push origin main

@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-10T16:42:14Z",
+  "summary": {
+    "total_reels_posted": 0,
+    "total_photo_posts": 0,
+    "total_pins_posted": 0,
+    "total_bluesky_posted": 0,
+    "total_replies_sent": 0
+  },
+  "channels": [
+    {
+      "code": "phd",
+      "name": "Paws & Home Daily",
+      "mode": "reel",
+      "voice": "af_heart",
+      "posts_count": 0,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "dpa",
+      "name": "Dog Parent Alert",
+      "mode": "reel",
+      "voice": "am_michael",
+      "posts_count": 0,
+      "preferred_layout": "alert_banner"
+    },
+    {
+      "code": "cci",
+      "name": "Cat Care Insider",
+      "mode": "reel",
+      "voice": "af_bella",
+      "posts_count": 0,
+      "preferred_layout": "caption_card"
+    },
+    {
+      "code": "cch",
+      "name": "Clean & Cozy Hacks",
+      "mode": "reel",
+      "voice": "bm_george",
+      "posts_count": 0,
+      "preferred_layout": "checklist_overlay"
+    },
+    {
+      "code": "skl",
+      "name": "Smart Kitchen & Living",
+      "mode": "reel",
+      "voice": "bm_lewis",
+      "posts_count": 0,
+      "preferred_layout": "split_headline"
+    },
+    {
+      "code": "ehd",
+      "name": "Everyday Home Dispatch",
+      "mode": "photo_post",
+      "voice": null,
+      "posts_count": 0,
+      "preferred_layout": "-"
+    }
+  ],
+  "ga4": {
+    "sessions_7d": 0,
+    "users_7d": 0,
+    "pageviews_7d": 0,
+    "promo_clicks_7d": 0,
+    "top_pages": []
+  }
+}

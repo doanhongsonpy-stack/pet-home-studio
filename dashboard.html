@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cozy Home Dispatch — Studio &amp; Web Ops Dashboard</title>
+  <style>
+    :root { --bg:#0f1412; --card:#171f1c; --border:#27332e; --text:#eef3f0; --muted:#95a49d; --accent:#e07a52; --ok:#38b57d; --warn:#e3a842; --bad:#e05a5a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1180px; margin:0 auto; padding:24px 20px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+    h1 { margin:0; font-size:1.5rem; }
+    .meta { color:var(--muted); font-size:0.85rem; }
+    .tabs { display:flex; gap:10px; margin-bottom:22px; }
+    .tab-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-bottom:24px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .kpi-label { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .kpi-val { font-size:1.65rem; font-weight:700; margin-top:6px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:20px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.78rem; text-transform:uppercase; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.75rem; font-weight:700; }
+    .pill-ok { background:rgba(56,181,125,0.18); color:var(--ok); }
+    .pill-warn { background:rgba(227,168,66,0.18); color:var(--warn); }
+    .pill-bad { background:rgba(224,90,90,0.18); color:var(--bad); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Cozy Home Dispatch — Studio &amp; Web Ops</h1>
+        <div class="meta" id="last-updated">Loading latest telemetry...</div>
+      </div>
+      <div class="meta">Domain: cozyhomedispatch.com</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studio" role="tab">1. Social Studio &amp; 6 Channels</button>
+      <button class="tab-btn" data-tab="web" role="tab">2. Website SEO, GA4 &amp; Health</button>
+    </div>
+
+    <section id="tab-studio" class="tab-panel active">
+      <div class="kpi-grid" id="studio-kpis"></div>
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.1rem;">Facebook 6-Page Fleet &amp; Warmup Status</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Page Name</th>
+              <th>Mode</th>
+              <th>Voice</th>
+              <th>Posts</th>
+              <th>Winning Layout</th>
+              <th>Warmup / Status</th>
+            </tr>
+          </thead>
+          <tbody id="channels-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-web" class="tab-panel">
+      <div class="kpi-grid" id="ga4-kpis"></div>
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.1rem;">Website Endpoint Health (cozyhomedispatch.com)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Endpoint</th>
+              <th>HTTP Status</th>
+              <th>Latency (ms)</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody id="health-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.1rem;">Top GA4 Landing Pages (Last 7 Days)</h2>
+        <table>
+          <thead>
+            <tr><th>Page Path</th><th>Views</th><th>Sessions</th></tr>
+          </thead>
+          <tbody id="ga4-pages-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function kpiCard(label, val) {
+      return '<div class="kpi"><div class="kpi-label">' + label + '</div><div class="kpi-val">' + val + '</div></div>';
+    }
+
+    async function loadDashboard() {
+      try {
+        const [dashRes, healthRes, ehdRes] = await Promise.all([
+          fetch("./data/dashboard_data.json", { cache: "no-store" }),
+          fetch("./data/web_health.json", { cache: "no-store" }),
+          fetch("./data/ehd_state.json", { cache: "no-store" })
+        ]);
+        const dash = await dashRes.json();
+        const health = await healthRes.json();
+        const ehd = await ehdRes.json();
+
+        document.getElementById("last-updated").textContent =
+          "Studio updated: " + (dash.generated_at || "Never") + " | Health check: " + (health.checked_at || "Never");
+
+        const s = dash.summary || {};
+        document.getElementById("studio-kpis").innerHTML =
+          kpiCard("Reels Posted", s.total_reels_posted || 0) +
+          kpiCard("EHD Photo Posts", s.total_photo_posts || 0) +
+          kpiCard("Pinterest Pins", s.total_pins_posted || 0) +
+          kpiCard("Bluesky Posts", s.total_bluesky_posted || 0) +
+          kpiCard("Auto Replies", s.total_replies_sent || 0);
+
+        const chRows = (dash.channels || []).map(ch => {
+          let badge = '<span class="pill pill-ok">Active</span>';
+          if (ch.code === "ehd") {
+            badge = ehd.website_unlocked
+              ? '<span class="pill pill-ok">Unlocked (Day 7+)</span>'
+              : '<span class="pill pill-warn">Clean Warmup</span>';
+          }
+          return "<tr><td><code>" + ch.code + "</code></td><td>" + ch.name + "</td><td>" + ch.mode +
+            "</td><td>" + (ch.voice || "-") + "</td><td>" + (ch.posts_count || 0) +
+            "</td><td>" + (ch.preferred_layout || "-") + "</td><td>" + badge + "</td></tr>";
+        }).join("");
+        document.getElementById("channels-tbody").innerHTML = chRows || '<tr><td colspan="7">No channel telemetry yet.</td></tr>';
+
+        const g = dash.ga4 || {};
+        document.getElementById("ga4-kpis").innerHTML =
+          kpiCard("GA4 Sessions (7d)", g.sessions_7d || 0) +
+          kpiCard("GA4 Users (7d)", g.users_7d || 0) +
+          kpiCard("Pageviews (7d)", g.pageviews_7d || 0) +
+          kpiCard("Promo Clicks (7d)", g.promo_clicks_7d || 0);
+
+        const hRows = (health.endpoints || []).map(ep => {
+          const cls = ep.ok ? "pill-ok" : "pill-bad";
+          const lbl = ep.ok ? "Healthy" : "Down";
+          return "<tr><td>" + ep.url + "</td><td>" + ep.status_code + "</td><td>" + ep.latency_ms +
+            '</td><td><span class="pill ' + cls + '">' + lbl + "</span></td></tr>";
+        }).join("");
+        document.getElementById("health-tbody").innerHTML = hRows || '<tr><td colspan="4">No health checks yet.</td></tr>';
+
+        const pRows = (g.top_pages || []).map(p =>
+          "<tr><td>" + p.path + "</td><td>" + p.views + "</td><td>" + p.sessions + "</td></tr>"
+        ).join("");
+        document.getElementById("ga4-pages-tbody").innerHTML = pRows || '<tr><td colspan="3">No GA4 page data yet.</td></tr>';
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>

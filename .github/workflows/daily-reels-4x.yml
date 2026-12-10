@@ -1,0 +1,77 @@
+name: Daily Reels 4x (5 Kokoro Channels)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 1,7,13,19 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-reels-pipeline
+  cancel-in-progress: false
+
+jobs:
+  render-and-post-reels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system FFmpeg & Python deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+          pip install -r requirements.txt
+
+      - name: Download Kokoro-ONNX models if missing
+        run: |
+          mkdir -p models
+          if [ ! -f models/kokoro-v1.0.onnx ]; then
+            curl -L -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          fi
+          if [ ! -f models/voices-v1.0.bin ]; then
+            curl -L -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          fi
+
+      - name: Run Reels Pipeline
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_ENTITY_ID: ${{ secrets.COMPOSIO_ENTITY_ID }}
+          COMPOSIO_FB_CONNECTION_ID: ${{ secrets.COMPOSIO_FB_CONNECTION_ID }}
+          FB_PAGE_ID_PHD: ${{ secrets.FB_PAGE_ID_PHD }}
+          FB_PAGE_ID_DPA: ${{ secrets.FB_PAGE_ID_DPA }}
+          FB_PAGE_ID_CCI: ${{ secrets.FB_PAGE_ID_CCI }}
+          FB_PAGE_ID_CCH: ${{ secrets.FB_PAGE_ID_CCH }}
+          FB_PAGE_ID_SKL: ${{ secrets.FB_PAGE_ID_SKL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NEWS_FEED_JSON_URL: https://cozyhomedispatch.com/data/news.json
+        run: python scripts/auto_pipeline.py
+
+      - name: Safe Git Push (studio-reels-pipeline)
+        run: |
+          rm -rf scripts/__pycache__ tmp/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(reels): update posted history"
+          git pull --rebase -X ours origin main
+          git push origin main

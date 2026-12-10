@@ -1,0 +1,11 @@
+{
+  "updated_at": null,
+  "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
+  "channels": {
+    "phd": { "preferred_layout": "split_headline", "hook_style": "question", "avg_retention_pct": 0.0 },
+    "dpa": { "preferred_layout": "alert_banner", "hook_style": "urgent_tip", "avg_retention_pct": 0.0 },
+    "cci": { "preferred_layout": "caption_card", "hook_style": "curiosity", "avg_retention_pct": 0.0 },
+    "cch": { "preferred_layout": "checklist_overlay", "hook_style": "number_list", "avg_retention_pct": 0.0 },
+    "skl": { "preferred_layout": "split_headline", "hook_style": "myth_buster", "avg_retention_pct": 0.0 }
+  }
+}

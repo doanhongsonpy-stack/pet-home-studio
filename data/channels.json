@@ -1,0 +1,74 @@
+{
+  "brand": "Cozy Home Dispatch",
+  "domain": "cozyhomedispatch.com",
+  "channels": [
+    {
+      "code": "phd",
+      "name": "Paws & Home Daily",
+      "mode": "reel",
+      "voice": "af_heart",
+      "categories": ["pet", "home"],
+      "niche": "General US family pet care & home dispatch",
+      "page_id_env": "FB_PAGE_ID_PHD",
+      "utm_source": "fb_reel_phd",
+      "enabled": true
+    },
+    {
+      "code": "dpa",
+      "name": "Dog Parent Alert",
+      "mode": "reel",
+      "voice": "am_michael",
+      "categories": ["pet"],
+      "niche": "Dog safety, FDA recalls, training & canine gear",
+      "page_id_env": "FB_PAGE_ID_DPA",
+      "utm_source": "fb_reel_dpa",
+      "enabled": true
+    },
+    {
+      "code": "cci",
+      "name": "Cat Care Insider",
+      "mode": "reel",
+      "voice": "af_bella",
+      "categories": ["pet"],
+      "niche": "Indoor cat behavior, hydration, litter & feline supplies",
+      "page_id_env": "FB_PAGE_ID_CCI",
+      "utm_source": "fb_reel_cci",
+      "enabled": true
+    },
+    {
+      "code": "cch",
+      "name": "Clean & Cozy Hacks",
+      "mode": "reel",
+      "voice": "bm_george",
+      "categories": ["home"],
+      "niche": "Home cleaning, pet hair removal & odor-free rooms",
+      "page_id_env": "FB_PAGE_ID_CCH",
+      "utm_source": "fb_reel_cch",
+      "enabled": true
+    },
+    {
+      "code": "skl",
+      "name": "Smart Kitchen & Living",
+      "mode": "reel",
+      "voice": "bm_lewis",
+      "categories": ["home"],
+      "niche": "Smart kitchen appliances, pantry & household organization",
+      "page_id_env": "FB_PAGE_ID_SKL",
+      "utm_source": "fb_reel_skl",
+      "enabled": true
+    },
+    {
+      "code": "ehd",
+      "name": "Everyday Home Dispatch",
+      "mode": "photo_post",
+      "voice": null,
+      "categories": ["home", "pet"],
+      "niche": "Independent Photo Post channel with 7-day clean warmup",
+      "page_id_env": "FB_PAGE_ID_EHD",
+      "page_token_env": "FB_PAGE_TOKEN_EHD",
+      "utm_source": "fb_photo_ehd",
+      "warmup_days": 7,
+      "enabled": true
+    }
+  ]
+}
