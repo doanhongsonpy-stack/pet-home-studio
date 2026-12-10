@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-10T19:39:07.607Z",
-  "mode": "local",
-  "base_url": "local-static-server",
+  "checked_at": "2026-12-10T19:42:25.402Z",
+  "mode": "live",
+  "base_url": "https://cozyhomedispatch.com",
   "status": "pass",
   "totals": {
     "pages_audited": 3,
@@ -26,7 +26,7 @@
     {
       "label": "homepage",
       "path": "/",
-      "url": "http://127.0.0.1:56732/",
+      "url": "https://cozyhomedispatch.com/",
       "flag_reasons": [],
       "http_status": 200,
       "console_errors": [],
@@ -97,7 +97,7 @@
     {
       "label": "latest_1",
       "path": "/articles/winter-de-icer-holiday-food-alert-dogs-cats-december-95707b.html",
-      "url": "http://127.0.0.1:56732/articles/winter-de-icer-holiday-food-alert-dogs-cats-december-95707b.html",
+      "url": "https://cozyhomedispatch.com/articles/winter-de-icer-holiday-food-alert-dogs-cats-december-95707b.html",
       "flag_reasons": [],
       "http_status": 200,
       "console_errors": [],
@@ -147,7 +147,7 @@
     {
       "label": "latest_2",
       "path": "/articles/washable-dog-paw-washers-mudroom-mats-rainy-seasons-c1e591.html",
-      "url": "http://127.0.0.1:56732/articles/washable-dog-paw-washers-mudroom-mats-rainy-seasons-c1e591.html",
+      "url": "https://cozyhomedispatch.com/articles/washable-dog-paw-washers-mudroom-mats-rainy-seasons-c1e591.html",
       "flag_reasons": [],
       "http_status": 200,
       "console_errors": [],

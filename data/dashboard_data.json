@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:39:30Z",
+  "generated_at": "2026-12-10T19:42:40Z",
   "summary": {
     "total_reels_posted": 0,
     "total_photo_posts": 0,
@@ -65,7 +65,7 @@
     "top_pages": []
   },
   "visual_qa": {
-    "checked_at": "2026-12-10T19:39:07.607Z",
+    "checked_at": "2026-12-10T19:42:25.402Z",
     "status": "pass",
     "pages_audited": 3,
     "broken_images": 0,
