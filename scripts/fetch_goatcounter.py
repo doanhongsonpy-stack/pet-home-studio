@@ -44,7 +44,7 @@ def fetch_goatcounter_summary() -> Dict[str, Any]:
     }
 
     now = datetime.now(timezone.utc)
-    end_dt = now.strftime("%Y-%m-%dT23:59:59Z")
+    end_dt = (now + timedelta(days=1)).strftime("%Y-%m-%dT23:59:59Z")
     start_7d = (now - timedelta(days=6)).strftime("%Y-%m-%dT00:00:00Z")
     start_30d = (now - timedelta(days=29)).strftime("%Y-%m-%dT00:00:00Z")
 
@@ -58,13 +58,16 @@ def fetch_goatcounter_summary() -> Dict[str, Any]:
             params={"start": start_7d, "end": end_dt},
             timeout=15,
         )
-        r.raise_for_status()
-        data = r.json() if r.content else {}
-        total = _safe_int(data.get("total"))
-        events = _safe_int(data.get("total_events"))
-        default["visits_7d"] = total
-        default["pageviews_7d"] = total + events if events > 0 else total
-        ok_any = True
+        if r.status_code == 404:
+            ok_any = True
+        else:
+            r.raise_for_status()
+            data = r.json() if r.content else {}
+            total = _safe_int(data.get("total"))
+            events = _safe_int(data.get("total_events"))
+            default["visits_7d"] = total
+            default["pageviews_7d"] = total + events if events > 0 else total
+            ok_any = True
     except Exception as exc:
         print(f"[fetch_goatcounter] total query failed: {exc}")
 
