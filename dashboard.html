@@ -773,6 +773,7 @@
       </nav>
 
       <div class="util-links">
+        <a id="live-gc-link" class="util-btn" href="https://son.goatcounter.com/" target="_blank" rel="noopener">Live GC ↗</a>
         <a class="util-btn" href="https://cozyhomedispatch.com/" target="_blank" rel="noopener">Trang báo</a>
         <a class="util-btn util-hide-xs" href="https://shop.cozyhomedispatch.com/" target="_blank" rel="noopener">Shop ↗</a>
         <button class="util-btn util-hide-xs" type="button" onclick="window.print()">In báo cáo</button>
@@ -906,13 +907,18 @@
         const health = state.health || {};
         const ehd = state.ehd || dash.ehd_state || {};
         const ga4 = dash.ga4 || {};
+        const gc = dash.goatcounter || {};
         const vqa = health.visual_qa || dash.visual_qa || null;
         const summary = dash.summary || {};
+
+        const liveGcLink = document.getElementById("live-gc-link");
+        if (liveGcLink && gc.live_url) liveGcLink.href = gc.live_url;
 
         const endpoints = health.endpoints || [];
         const okEndpoints = endpoints.filter(function (e) { return e && e.ok; }).length;
         const webOk = health.overall_status === "healthy" && endpoints.length > 0 && okEndpoints === endpoints.length;
         const vqaOk = vqa ? (vqa.status === "pass" && Number(vqa.broken_images || 0) === 0) : null;
+        const gcState = gc.status === "ok" ? "ok" : (gc.status === "unconfigured" || !gc.status ? "warn" : "bad");
         const ga4State = ga4.ga4_status === "ok" ? "ok" : (ga4.ga4_status === "unconfigured" ? "warn" : "bad");
 
         const streams = [
@@ -920,6 +926,13 @@
             label: "Web & SEO (2h)",
             status: webOk ? "ok" : (endpoints.length ? "bad" : "warn"),
             tip: "Cập nhật: " + (health.checked_at || "N/A") + " (" + okEndpoints + "/" + endpoints.length + " OK)"
+          },
+          {
+            label: "GoatCounter (" + (gc.site || "son") + ")",
+            status: gcState,
+            tip: gc.status === "ok"
+              ? ("Visits 7d: " + fmtNum(gc.visits_7d || 0) + " · Live: " + (gc.live_url || "https://son.goatcounter.com/"))
+              : "Đang gắn tracking son.goatcounter.com — chờ GOATCOUNTER_API_TOKEN để kéo API"
           },
           {
             label: "Visual QA",
@@ -1025,33 +1038,47 @@
         const dash = state.dash || {};
         const health = state.health || {};
         const ga4 = dash.ga4 || {};
+        const gc = dash.goatcounter || {};
+        const useGc = gc.status === "ok";
         const news = state.news || {};
         const articles = Array.isArray(news.articles) ? news.articles : [];
         const endpoints = Array.isArray(health.endpoints) ? health.endpoints : [];
         const vqa = health.visual_qa || dash.visual_qa || null;
 
-        const countries = Array.isArray(ga4.countries) ? ga4.countries : [];
-        const vnRow = countries.find(function (c) {
-          return (c.country || "").toLowerCase() === "vietnam";
-        });
-        const vnSessions = vnRow ? Number(vnRow.sessions || 0) : 0;
-        const vnUsers = vnRow ? Number(vnRow.users || 0) : 0;
-        const vnViews = vnRow ? Number(vnRow.views || 0) : 0;
+        function isVnCountry(c) {
+          const name = String((c && c.country) || "").toLowerCase();
+          const code = String((c && c.code) || "").toLowerCase();
+          return name === "vietnam" || name === "việt nam" || code === "vn";
+        }
 
-        const rawUsers = Number(ga4.users_7d || 0);
-        const rawSessions = Number(ga4.sessions_7d || 0);
-        const rawViews = Number(ga4.pageviews_7d || 0);
+        const gcCountries = Array.isArray(gc.countries) ? gc.countries : [];
+        const gaCountries = Array.isArray(ga4.countries) ? ga4.countries : [];
+        const countries = (useGc && gcCountries.length) ? gcCountries : gaCountries;
+        const vnRow = countries.find(isVnCountry);
+        const vnCount = vnRow ? Number(vnRow.count != null ? vnRow.count : (vnRow.sessions || 0)) : 0;
+        const vnUsers = vnRow ? Number(vnRow.users != null ? vnRow.users : vnCount) : 0;
+        const vnViews = vnRow ? Number(vnRow.views != null ? vnRow.views : vnCount) : 0;
 
-        const usersDisplay = state.filterVn ? Math.max(0, rawUsers - vnUsers) : rawUsers;
-        const sessionsDisplay = state.filterVn ? Math.max(0, rawSessions - vnSessions) : rawSessions;
+        const rawVisits = useGc ? Number(gc.visits_7d || 0) : Number(ga4.users_7d || 0);
+        const rawSessions = useGc ? Number(gc.visits_7d || 0) : Number(ga4.sessions_7d || 0);
+        const rawViews = useGc ? Number(gc.pageviews_7d || 0) : Number(ga4.pageviews_7d || 0);
+
+        const visitsDisplay = state.filterVn ? Math.max(0, rawVisits - vnUsers) : rawVisits;
+        const sessionsDisplay = state.filterVn ? Math.max(0, rawSessions - vnCount) : rawSessions;
         const viewsDisplay = state.filterVn ? Math.max(0, rawViews - vnViews) : rawViews;
-        const vnPct = rawSessions > 0 ? Math.round((vnSessions / rawSessions) * 100) : 0;
+        const vnPct = rawSessions > 0 ? Math.round((vnCount / rawSessions) * 100) : 0;
 
-        const channels = Array.isArray(ga4.channels) ? ga4.channels : [];
-        const organicRow = channels.find(function (c) {
+        const gaChannels = Array.isArray(ga4.channels) ? ga4.channels : [];
+        const gcReferrers = Array.isArray(gc.referrers) ? gc.referrers : [];
+        const useGcRefs = useGc && gcReferrers.length > 0;
+        const organicRow = gaChannels.find(function (c) {
           return (c.channel || "").toLowerCase().indexOf("organic") >= 0;
         });
-        const organicSessions = organicRow ? Number(organicRow.sessions || 0) : 0;
+        const gcOrganicCount = gcReferrers.reduce(function (sum, r) {
+          const nm = String(r.name || "").toLowerCase();
+          return (nm.indexOf("google") >= 0 || nm.indexOf("bing") >= 0 || nm.indexOf("duckduckgo") >= 0) ? sum + Number(r.count || 0) : sum;
+        }, 0);
+        const organicSessions = organicRow ? Number(organicRow.sessions || 0) : gcOrganicCount;
         const organicPct = rawSessions > 0 ? Math.round((organicSessions / rawSessions) * 100) : 0;
 
         const homeEp = endpoints.find(function (e) {
@@ -1062,15 +1089,21 @@
           : 0;
         const okCount = endpoints.filter(function (e) { return e.ok; }).length;
 
-        const daily = Array.isArray(ga4.daily) ? ga4.daily.slice() : [];
+        const gcDaily = Array.isArray(gc.daily) ? gc.daily : [];
+        const gaDaily = Array.isArray(ga4.daily) ? ga4.daily : [];
+        const daily = (useGc && gcDaily.length ? gcDaily : gaDaily).slice();
         const dailySlice = state.period === "7d" ? daily.slice(-7) : daily.slice(-14);
 
-        const devices = Array.isArray(ga4.devices) ? ga4.devices : [];
+        const gcDevices = Array.isArray(gc.devices) ? gc.devices : [];
+        const gaDevices = Array.isArray(ga4.devices) ? ga4.devices : [];
+        const devices = (useGc && gcDevices.length) ? gcDevices : gaDevices;
         const filteredCountries = state.filterVn
-          ? countries.filter(function (c) { return (c.country || "").toLowerCase() !== "vietnam"; })
+          ? countries.filter(function (c) { return !isVnCountry(c); })
           : countries;
 
-        const topPages = Array.isArray(ga4.top_pages) ? ga4.top_pages : [];
+        const gcPages = Array.isArray(gc.top_pages) ? gc.top_pages : [];
+        const gaPages = Array.isArray(ga4.top_pages) ? ga4.top_pages : [];
+        const topPages = (useGc && gcPages.length) ? gcPages : gaPages;
         const usStates = Array.isArray(ga4.us_states) ? ga4.us_states : [];
         const utmChannels = Array.isArray(ga4.utm_channels) ? ga4.utm_channels : [];
 
@@ -1083,6 +1116,7 @@
               '<h1 class="page-title">Sức khỏe &amp; Traffic Website — Cozy Home Dispatch</h1>' +
               '<div class="page-meta">Cập nhật Studio: ' + esc(fmtTime(dash.generated_at)) +
               ' · Health check: ' + esc(fmtTime(health.checked_at)) +
+              ' · GoatCounter (' + esc(gc.site || "son") + '): ' + esc(gc.status || "unconfigured") +
               ' · GA4: ' + esc(ga4.ga4_status || "unconfigured") + "</div>" +
             "</div>" +
             '<div class="controls-wrap">' +
@@ -1093,22 +1127,23 @@
             "</div>" +
           "</div>";
 
+        const sourceLabel = useGc ? ("GoatCounter (" + (gc.site || "son") + ")") : "GA4 7 ngày";
         const kpiHtml =
           '<div class="kpi-grid">' +
-            renderKpi("Khách duy nhất (Users)", fmtNum(usersDisplay), sessionsDisplay + " phiên (" + state.period + ")", "ok", true) +
-            renderKpi("Tổng lượt xem (PV)", fmtNum(viewsDisplay), rawViews > 0 ? "GA4 7 ngày" : "Đang chờ dữ liệu GA4", "") +
-            renderKpi("Organic Search", organicPct + "%", fmtNum(organicSessions) + " phiên tìm kiếm", organicSessions > 0 ? "ok" : "") +
+            renderKpi("Khách duy nhất (Visits)", fmtNum(visitsDisplay), sessionsDisplay + " lượt (" + sourceLabel + ")", "ok", true) +
+            renderKpi("Tổng lượt xem (PV)", fmtNum(viewsDisplay), rawViews > 0 ? sourceLabel : "Chờ GOATCOUNTER_API_TOKEN / GA4", "") +
+            renderKpi("Organic Search", organicPct + "%", fmtNum(organicSessions) + " lượt tìm kiếm", organicSessions > 0 ? "ok" : "") +
             renderKpi("Tốc độ tải (TTFB)", homeEp ? (homeEp.latency_ms + " ms") : (avgLatency + " ms"), "HTTP " + (homeEp ? homeEp.status_code : 200) + " · TB " + avgLatency + " ms", okCount === endpoints.length ? "ok" : "bad") +
             renderKpi("Bài viết chuẩn SEO", fmtNum(articles.length), "feed.xml & sitemap.xml", articles.length > 0 ? "ok" : "") +
           "</div>";
 
         // Daily chart
-        let dailyChartHtml = '<div class="empty-state">Chưa có chuỗi ngày từ GA4 (kiểm tra GA4_PROPERTY_ID &amp; GA4_SERVICE_ACCOUNT_JSON).</div>';
+        let dailyChartHtml = '<div class="empty-state">Chưa có chuỗi ngày từ GoatCounter / GA4 (cần GOATCOUNTER_API_TOKEN hoặc GA4_PROPERTY_ID).</div>';
         if (dailySlice.length) {
-          const maxViews = Math.max.apply(null, dailySlice.map(function (d) { return Number(d.views || d.sessions || 0); }).concat([1]));
+          const maxViews = Math.max.apply(null, dailySlice.map(function (d) { return Number(d.views || d.visits || d.sessions || 0); }).concat([1]));
           dailyChartHtml = '<div class="bar-chart-scroll"><div class="bar-chart">' +
             dailySlice.map(function (d) {
-              const v = Number(d.views || d.sessions || 0);
+              const v = Number(d.views || d.visits || d.sessions || 0);
               const hPct = Math.max(4, Math.round((v / maxViews) * 100));
               return '<div class="bar-col">' +
                 '<div class="bar-val num">' + fmtNum(v) + "</div>" +
@@ -1119,69 +1154,83 @@
             "</div></div>";
         }
 
-        const channelsHtml = renderHorizontalList(
-          channels.map(function (c) {
-            return { label: c.channel || "(other)", val: c.sessions, displayVal: fmtNum(c.sessions) + " phiên" };
-          }),
-          "",
-          "Chưa có dữ liệu nguồn truy cập GA4."
-        );
+        const channelsHtml = useGcRefs
+          ? renderHorizontalList(
+              gcReferrers.map(function (r) {
+                return { label: r.name || "(direct)", val: r.count, displayVal: fmtNum(r.count) + " lượt" };
+              }),
+              "",
+              "Chưa có dữ liệu Referrer từ GoatCounter."
+            )
+          : renderHorizontalList(
+              gaChannels.map(function (c) {
+                return { label: c.channel || "(other)", val: c.sessions, displayVal: fmtNum(c.sessions) + " phiên" };
+              }),
+              "",
+              "Chưa có dữ liệu nguồn truy cập (GoatCounter / GA4)."
+            );
 
         const row1Html =
           '<div class="charts-grid">' +
             '<div class="panel">' +
-              '<div class="panel-head"><div class="panel-title-wrap"><h2>Traffic Website theo ngày</h2><span class="badge badge-sky">GA4</span></div>' +
+              '<div class="panel-head"><div class="panel-title-wrap"><h2>Traffic Website theo ngày</h2><span class="badge badge-sky">' + (useGc ? "GoatCounter" : "GA4") + '</span></div>' +
               '<div class="chart-legend"><span><span class="legend-dot" style="background:var(--sky)"></span>Lượt xem</span></div></div>' +
               dailyChartHtml +
             "</div>" +
             '<div class="panel">' +
-              '<div class="panel-head"><div class="panel-title-wrap"><h2>Nguồn truy cập (Kênh)</h2><span class="badge badge-muted">7 ngày</span></div></div>' +
+              '<div class="panel-head"><div class="panel-title-wrap"><h2>' + (useGcRefs ? "Nguồn Referrer (GoatCounter)" : "Nguồn truy cập (Kênh)") + '</h2><span class="badge badge-muted">7 ngày</span></div></div>' +
               channelsHtml +
             "</div>" +
           "</div>";
 
         const devicesHtml = renderHorizontalList(
           devices.map(function (d) {
-            return { label: d.device || "unknown", val: d.sessions, displayVal: fmtNum(d.sessions) + " phiên" };
+            const val = d.count != null ? d.count : (d.sessions || 0);
+            return { label: d.device || "unknown", val: val, displayVal: fmtNum(val) + " lượt" };
           }),
           "purple",
-          "Chưa có dữ liệu thiết bị GA4."
+          "Chưa có dữ liệu thiết bị (GoatCounter / GA4)."
         );
 
-        const countriesTotal = filteredCountries.reduce(function (a, c) { return a + Number(c.sessions || 0); }, 0);
+        const countriesTotal = filteredCountries.reduce(function (a, c) {
+          return a + Number(c.count != null ? c.count : (c.sessions || 0));
+        }, 0);
         const countriesHtml = renderHorizontalList(
           filteredCountries.slice(0, 10).map(function (c) {
-            const pct = countriesTotal > 0 ? Math.round((Number(c.sessions || 0) / countriesTotal) * 100) : 0;
-            return { label: c.country || "Unknown", val: c.sessions, displayVal: fmtNum(c.sessions) + " (" + pct + "%)" };
+            const val = Number(c.count != null ? c.count : (c.sessions || 0));
+            const pct = countriesTotal > 0 ? Math.round((val / countriesTotal) * 100) : 0;
+            return { label: c.country || "Unknown", val: val, displayVal: fmtNum(val) + " (" + pct + "%)" };
           }),
           "green",
-          "Chưa có dữ liệu quốc gia GA4."
+          "Chưa có dữ liệu quốc gia (GoatCounter / GA4)."
         );
 
         const row2Html =
           '<div class="charts-grid even">' +
-            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Thiết bị truy cập</h2></div></div>' + devicesHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Thiết bị truy cập</h2><span class="badge badge-purple">' + (useGc && gcDevices.length ? "GoatCounter" : "GA4") + '</span></div></div>' + devicesHtml + "</div>" +
             '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Vị trí địa lý (Top Quốc gia)</h2><span class="badge badge-ok">Top 10</span></div></div>' + countriesHtml + "</div>" +
           "</div>";
 
         // Row 3: Top Pages + Endpoint Health
-        let topPagesHtml = '<div class="empty-state">Chưa có dữ liệu Top trang đích GA4.</div>';
+        let topPagesHtml = '<div class="empty-state">Chưa có dữ liệu Top trang đích (GoatCounter / GA4).</div>';
         if (topPages.length) {
+          const isGcPages = useGc && gcPages.length > 0;
           topPagesHtml =
-            '<div class="table-wrap desktop-table"><table><thead><tr><th>Đường dẫn</th><th class="th-right">Lượt xem</th><th class="th-right">Phiên</th></tr></thead><tbody>' +
+            '<div class="table-wrap desktop-table"><table><thead><tr><th>Đường dẫn</th><th class="th-right">Lượt xem</th><th class="th-right">' + (isGcPages ? "Tiêu đề" : "Phiên") + '</th></tr></thead><tbody>' +
             topPages.map(function (p) {
               const path = p.path || "/";
               const fullUrl = "https://cozyhomedispatch.com" + (path.startsWith("/") ? path : "/" + path);
+              const thirdCol = isGcPages ? esc(p.title || "-") : fmtNum(p.sessions || 0);
               return '<tr><td><a class="link-ext" href="' + esc(fullUrl) + '" target="_blank" rel="noopener">' + esc(path) + " ↗</a></td>" +
                 '<td class="td-right num">' + fmtNum(p.views) + "</td>" +
-                '<td class="td-right num">' + fmtNum(p.sessions) + "</td></tr>";
+                '<td class="td-right">' + thirdCol + "</td></tr>";
             }).join("") +
             "</tbody></table></div>" +
             '<div class="m-card-list">' +
             topPages.map(function (p) {
               return '<div class="m-card"><div class="m-card-top"><span>' + esc(p.path || "/") + '</span></div>' +
                 '<div class="m-card-grid"><div><div class="m-card-k">Lượt xem</div><div class="m-card-v num">' + fmtNum(p.views) + '</div></div>' +
-                '<div><div class="m-card-k">Phiên</div><div class="m-card-v num">' + fmtNum(p.sessions) + "</div></div></div></div>";
+                '<div><div class="m-card-k">' + (isGcPages ? "Tiêu đề" : "Phiên") + '</div><div class="m-card-v">' + (isGcPages ? esc(p.title || "-") : fmtNum(p.sessions || 0)) + "</div></div></div></div>";
             }).join("") +
             "</div>";
         }
@@ -1216,7 +1265,7 @@
 
         const row3Html =
           '<div class="charts-grid even">' +
-            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Top Bài viết &amp; Trang đích (GA4)</h2><span class="badge badge-sky">7 ngày</span></div></div>' + topPagesHtml + "</div>" +
+            '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Top Bài viết &amp; Trang đích</h2><span class="badge badge-sky">' + (useGc && gcPages.length ? "GoatCounter" : "GA4") + ' · 7 ngày</span></div></div>' + topPagesHtml + "</div>" +
             '<div class="panel"><div class="panel-head"><div class="panel-title-wrap"><h2>Sức khỏe Kỹ thuật &amp; SEO</h2><span class="badge ' + (seoPct === 100 ? "badge-ok" : "badge-warn") + '">SEO ' + seoPct + '%</span></div></div>' + healthTableHtml + "</div>" +
           "</div>";
 
