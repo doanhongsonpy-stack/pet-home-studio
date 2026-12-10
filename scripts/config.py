@@ -24,7 +24,7 @@ SITE_URL = os.environ.get("SITE_URL", f"https://{DOMAIN}").rstrip("/")
 STORE_URL = os.environ.get("STORE_URL", "https://shop.cozyhomedispatch.com").rstrip("/")
 NEWS_FEED_JSON_URL = os.environ.get("NEWS_FEED_JSON_URL", f"{SITE_URL}/data/news.json")
 
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
 
 CHANNELS_JSON = DATA_DIR / "channels.json"
 WINNING_STRATEGY_JSON = DATA_DIR / "winning_strategy.json"
