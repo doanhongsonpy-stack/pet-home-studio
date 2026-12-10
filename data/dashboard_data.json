@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:42:40Z",
+  "generated_at": "2026-12-10T20:08:33Z",
   "summary": {
     "total_reels_posted": 0,
     "total_photo_posts": 0,
@@ -58,12 +58,132 @@
     }
   ],
   "ga4": {
+    "ga4_status": "unconfigured",
     "sessions_7d": 0,
     "users_7d": 0,
     "pageviews_7d": 0,
+    "engaged_sessions_7d": 0,
+    "avg_session_duration_sec": 0.0,
+    "engagement_rate_pct": 0.0,
     "promo_clicks_7d": 0,
-    "top_pages": []
+    "top_pages": [],
+    "daily": [],
+    "channels": [],
+    "devices": [],
+    "countries": [],
+    "us_states": [],
+    "utm_channels": []
   },
+  "ehd_state": {
+    "warmup_started_at": null,
+    "website_unlocked": false,
+    "unlocked_at": null,
+    "posts_count": 0
+  },
+  "strategy": {
+    "updated_at": null,
+    "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
+    "channels": {
+      "phd": {
+        "preferred_layout": "split_headline",
+        "hook_style": "question",
+        "avg_retention_pct": 0.0
+      },
+      "dpa": {
+        "preferred_layout": "alert_banner",
+        "hook_style": "urgent_tip",
+        "avg_retention_pct": 0.0
+      },
+      "cci": {
+        "preferred_layout": "caption_card",
+        "hook_style": "curiosity",
+        "avg_retention_pct": 0.0
+      },
+      "cch": {
+        "preferred_layout": "checklist_overlay",
+        "hook_style": "number_list",
+        "avg_retention_pct": 0.0
+      },
+      "skl": {
+        "preferred_layout": "split_headline",
+        "hook_style": "myth_buster",
+        "avg_retention_pct": 0.0
+      }
+    }
+  },
+  "daily_studio": [
+    {
+      "date": "2026-11-27",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-11-28",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-11-29",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-11-30",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-01",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-02",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-03",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-04",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-05",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-06",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-07",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-08",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-09",
+      "fb_posts": 0,
+      "social_posts": 0
+    },
+    {
+      "date": "2026-12-10",
+      "fb_posts": 0,
+      "social_posts": 0
+    }
+  ],
+  "recent_activity": [],
   "visual_qa": {
     "checked_at": "2026-12-10T19:42:25.402Z",
     "status": "pass",
