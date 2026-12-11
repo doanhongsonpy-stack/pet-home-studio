@@ -180,5 +180,47 @@
     "comment_id": "122097505965581730_2215887275950852",
     "permalink_url": "/reel/4098985493728400/",
     "posted_at": "2026-12-11T06:42:03Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-f988dfc0",
+    "article_title": "Holiday Wildlife Gifts: Keeping Your Backyard and Pets Safe This Season",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 7,
+    "video_id": "1800639301040290",
+    "composite_post_id": "1482554574945279_122097527091581730",
+    "comment_id": "122097527091581730_1205165311898887",
+    "permalink_url": "/reel/1800639301040290/",
+    "posted_at": "2026-12-11T07:17:29Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "hot-2a-2026-12-10-winter-pet-safety",
+    "article_title": "Winter De-Icer & Holiday Food Alert: Protecting U.S. Dogs and Cats in December",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 7,
+    "video_id": "1707630720933004",
+    "composite_post_id": "1453603421175844_122100573327577241",
+    "comment_id": "122100573327577241_1890226938823784",
+    "permalink_url": "/reel/1707630720933004/",
+    "posted_at": "2026-12-11T07:18:44Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-455dc617",
+    "article_title": "Managing Rising Household Costs: Smart Kitchen Strategies for Memphis Residents",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 7,
+    "video_id": "2336495280460932",
+    "composite_post_id": "1474187715782270_122097012159582136",
+    "comment_id": "122097012159582136_1691591346311884",
+    "permalink_url": "/reel/2336495280460932/",
+    "posted_at": "2026-12-11T07:20:05Z"
   }
 ]
