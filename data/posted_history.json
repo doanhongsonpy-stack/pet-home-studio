@@ -110,5 +110,61 @@
     "comment_id": "122106225405570775_1159566140376029",
     "permalink_url": "/reel/1967301677584796/",
     "posted_at": "2026-12-10T20:26:51Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-8f7b3cad",
+    "article_title": "Why Your Dog Treats Vegetables Like Playmates: Lessons from Spud the Rescue",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 1,
+    "video_id": "2896389814087780",
+    "composite_post_id": "1482554574945279_122097311235581730",
+    "comment_id": "122097311235581730_2139580300027219",
+    "permalink_url": "/reel/2896389814087780/",
+    "posted_at": "2026-12-11T01:18:16Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-8f7b3cad",
+    "article_title": "Why Your Dog Treats Vegetables Like Playmates: Lessons from Spud the Rescue",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 1,
+    "video_id": "1072988829146092",
+    "composite_post_id": "1453603421175844_122100388041577241",
+    "comment_id": "122100388041577241_1631508715409715",
+    "permalink_url": "/reel/1072988829146092/",
+    "posted_at": "2026-12-11T01:19:48Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-5a6ec9d6",
+    "article_title": "Managing Your Kitchen Budget as Inflation Holds Steady at 3.7 Percent",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 1,
+    "video_id": "3394918584036324",
+    "composite_post_id": "1474187715782270_122096877609582136",
+    "comment_id": "122096877609582136_1911497166694558",
+    "permalink_url": "/reel/3394918584036324/",
+    "posted_at": "2026-12-11T01:21:27Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-7ff464e9",
+    "article_title": "Amazon Super Saturday Sales: Smart Kitchen Upgrades for the Holidays",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 1,
+    "video_id": "1841150270473677",
+    "composite_post_id": "1412863101919331_122106388647570775",
+    "comment_id": "122106388647570775_1673628424210818",
+    "permalink_url": "/reel/1841150270473677/",
+    "posted_at": "2026-12-11T01:23:06Z"
   }
 ]
