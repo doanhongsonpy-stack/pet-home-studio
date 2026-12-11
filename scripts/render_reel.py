@@ -96,20 +96,119 @@ def _measure_line_height(draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont
     return (bbox[3] - bbox[1]) + spacing
 
 
+CHANNEL_SUBLABELS: Dict[str, str] = {
+    "CHD": "DISPATCH",
+    "DPA": "DOG PARENT",
+    "CCI": "CAT INSIDER",
+    "CCH": "CLEAN & COZY",
+    "SKL": "SMART LIVING",
+    "EHD": "COZY LIVING",
+}
+
+
+def _create_brand_seal(size: int) -> Image.Image:
+    """Render 2x-supersampled terracotta rounded brand emblem with crisp minimalist house icon."""
+    s = size * 2
+    seal = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(seal)
+    pad = max(2, s // 24)
+    d.rounded_rectangle(
+        [(pad, pad), (s - pad, s - pad)],
+        radius=int(s * 0.24),
+        fill=(*TERRACOTTA, 255),
+        outline=(*CREAM, 190),
+        width=max(2, s // 26),
+    )
+
+    # Minimalist gabled roof + warm doorway
+    cx = s * 0.5
+    roof_top = s * 0.23
+    eave_y = s * 0.49
+    roof_half_w = s * 0.29
+    stroke_w = max(4, int(s * 0.085))
+    d.line(
+        [
+            (cx - roof_half_w, eave_y),
+            (cx, roof_top),
+            (cx + roof_half_w, eave_y),
+        ],
+        fill=(*WHITE, 255),
+        width=stroke_w,
+        joint="curve",
+    )
+    # House body
+    body_l = cx - s * 0.18
+    body_r = cx + s * 0.18
+    body_t = s * 0.47
+    body_b = s * 0.77
+    d.rounded_rectangle(
+        [(body_l, body_t), (body_r, body_b)],
+        radius=max(2, int(s * 0.04)),
+        fill=(*WHITE, 255),
+    )
+    # Warm doorway cutout inside house body
+    door_w = s * 0.11
+    d.rounded_rectangle(
+        [(cx - door_w * 0.5, s * 0.58), (cx + door_w * 0.5, body_b + 1)],
+        radius=max(2, int(s * 0.045)),
+        fill=(*TERRACOTTA, 255),
+    )
+    return seal.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _create_watermark_png(channel_code: str, channel_name: str, out_png: Path) -> Path:
-    """Top-left compact white watermark (~85% opacity) inside safe zone."""
+    """Top-left 2x-supersampled magazine broadcast bug (~88% opacity) inside safe zone."""
     label = (channel_code or "").strip().upper()
     if not label:
         words = [w[0] for w in (channel_name or "CHD").split() if w]
         label = "".join(words[:3]).upper() or "CHD"
+    sub_label = CHANNEL_SUBLABELS.get(label, "JOURNAL")
 
-    img = Image.new("RGBA", (260, 76), (0, 0, 0, 0))
+    # Build at 2x resolution for crisp anti-aliased pill, seal & serif typography
+    scale = 2
+    h = 74 * scale
+    seal_sz = 48 * scale
+    seal = _create_brand_seal(seal_sz)
+
+    mono_font = _load_font("serif", 25 * scale)
+    sub_font = _load_font("sans", 11 * scale)
+
+    tmp_draw = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    mb = tmp_draw.textbbox((0, 0), label, font=mono_font)
+    sb = tmp_draw.textbbox((0, 0), sub_label, font=sub_font)
+    text_w = max(mb[2] - mb[0], sb[2] - sb[0])
+
+    pad_l = 13 * scale
+    gap = 12 * scale
+    pad_r = 18 * scale
+    w = pad_l + seal_sz + gap + text_w + pad_r
+
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    font = _load_font("sans", 34)
-    draw.text((14, 14), label, fill=(0, 0, 0, 120), font=font)
-    draw.text((12, 12), label, fill=(255, 255, 255, 217), font=font)
+
+    # Frosted deep-navy pill with hairline cream border
+    draw.rounded_rectangle(
+        [(1, 1), (w - 2, h - 2)],
+        radius=18 * scale,
+        fill=(*NAVY, 204),
+        outline=(*CREAM, 125),
+        width=2,
+    )
+
+    seal_y = (h - seal_sz) // 2
+    img.paste(seal, (pad_l, seal_y), seal)
+
+    tx = pad_l + seal_sz + gap
+    mh = mb[3] - mb[1]
+    sh = sb[3] - sb[1]
+    total_th = mh + (6 * scale) + sh
+    ty = (h - total_th) // 2 - mb[1] - (1 * scale)
+    draw.text((tx, ty), label, fill=(*CREAM, 245), font=mono_font)
+    draw.text((tx, ty + mh + (6 * scale) + mb[1] - sb[1]), sub_label, fill=(232, 196, 168, 240), font=sub_font)
+
+    final_img = img.resize((w // scale, h // scale), Image.Resampling.LANCZOS)
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out_png, format="PNG")
+    final_img.save(out_png, format="PNG")
     return out_png
 
 
@@ -336,7 +435,9 @@ def _create_outro_card_png(
     page_font = _load_font("sans", 34)
     btn_font = _load_font("sans", 28)
 
-    # Top accent line
+    # Centered Brand Seal + Top accent line
+    seal = _create_brand_seal(84)
+    img.paste(seal, ((w - 84) // 2, 608), seal)
     rule_w = 110
     draw.rounded_rectangle([((w - rule_w) // 2, 720), ((w + rule_w) // 2, 726)], radius=3, fill=TERRACOTTA)
 
@@ -444,7 +545,7 @@ def render_reel_mp4(
         cmd_overlay.extend(["-i", str(sub_png)])
 
     filter_lines: List[str] = [
-        "[0:v][1:v]overlay=x=64:y=132[v_wm]",
+        "[0:v][1:v]overlay=x=56:y=124[v_wm]",
         "[v_wm][2:v]overlay=x=0:y=0:enable='between(t,0,4.0)'[v_0]",
     ]
     prev_label = "v_0"
