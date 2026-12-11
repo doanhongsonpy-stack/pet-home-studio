@@ -334,5 +334,61 @@
     "comment_id": "122106917085570775_1868069657800859",
     "permalink_url": "/reel/2371864280238317/",
     "posted_at": "2026-12-11T13:21:17Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-6111294c",
+    "article_title": "How to Track Your Dog’s Fitness with the Latest Garmin Wearable Update",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 19,
+    "video_id": "1474511241544105",
+    "composite_post_id": "1482554574945279_122097939429581730",
+    "comment_id": "122097939429581730_1014686984559925",
+    "permalink_url": "/reel/1474511241544105/",
+    "posted_at": "2026-12-11T19:18:59Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-4061bbe9",
+    "article_title": "Are Dogs Carnivores or Omnivores? Understanding Your Pup’s Unique Diet",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 19,
+    "video_id": "1830562544755043",
+    "composite_post_id": "1453603421175844_122101082985577241",
+    "comment_id": "122101082985577241_3233550880172784",
+    "permalink_url": "/reel/1830562544755043/",
+    "posted_at": "2026-12-11T19:21:48Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-6111294c",
+    "article_title": "How to Track Your Dog’s Fitness with the Latest Garmin Wearable Update",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 19,
+    "video_id": "2149026615980896",
+    "composite_post_id": "1474187715782270_122097400311582136",
+    "comment_id": "122097400311582136_1892975661694802",
+    "permalink_url": "/reel/2149026615980896/",
+    "posted_at": "2026-12-11T19:24:17Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-6111294c",
+    "article_title": "How to Track Your Dog’s Fitness with the Latest Garmin Wearable Update",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 19,
+    "video_id": "29271609252461141",
+    "composite_post_id": "1412863101919331_122107198317570775",
+    "comment_id": "122107198317570775_1185248714446759",
+    "permalink_url": "/reel/29271609252461141/",
+    "posted_at": "2026-12-11T19:26:35Z"
   }
 ]
