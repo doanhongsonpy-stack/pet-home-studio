@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T02:05:50Z",
+  "generated_at": "2026-12-11T10:05:54Z",
   "summary": {
-    "total_reels_posted": 12,
+    "total_reels_posted": 16,
     "total_photo_posts": 0,
     "total_pins_posted": 0,
     "total_bluesky_posted": 2,
@@ -13,7 +13,7 @@
       "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 3,
+      "posts_count": 5,
       "preferred_layout": "split_headline"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
-      "posts_count": 3,
+      "posts_count": 4,
       "preferred_layout": "alert_banner"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Clean & Cozy Hacks",
       "mode": "reel",
       "voice": "bm_george",
-      "posts_count": 3,
+      "posts_count": 4,
       "preferred_layout": "checklist_overlay"
     },
     {
@@ -78,8 +78,8 @@
     "status": "ok",
     "site": "son",
     "live_url": "https://son.goatcounter.com/",
-    "visits_7d": 20,
-    "pageviews_7d": 20,
+    "visits_7d": 44,
+    "pageviews_7d": 44,
     "daily": [
       {
         "date": "2026-11-12",
@@ -228,8 +228,8 @@
       },
       {
         "date": "2026-12-11",
-        "visits": 20,
-        "views": 20
+        "visits": 44,
+        "views": 44
       },
       {
         "date": "2026-12-12",
@@ -244,14 +244,14 @@
     ],
     "countries": [
       {
-        "country": "United States",
-        "code": "US",
-        "count": 10
-      },
-      {
         "country": "Vietnam",
         "code": "VN",
-        "count": 5
+        "count": 22
+      },
+      {
+        "country": "United States",
+        "code": "US",
+        "count": 15
       },
       {
         "country": "Ireland",
@@ -259,34 +259,43 @@
         "count": 3
       },
       {
-        "country": "Myanmar",
-        "code": "MM",
+        "country": "Sweden",
+        "code": "SE",
+        "count": 2
+      },
+      {
+        "country": "Brazil",
+        "code": "BR",
         "count": 1
       },
       {
-        "country": "Sweden",
-        "code": "SE",
+        "country": "Myanmar",
+        "code": "MM",
         "count": 1
       }
     ],
     "devices": [
       {
         "device": "Desktop",
-        "count": 20
+        "count": 26
+      },
+      {
+        "device": "Mobile",
+        "count": 18
       }
     ],
     "referrers": [
       {
         "name": "(direct)",
-        "count": 5
+        "count": 12
       },
       {
         "name": "www.facebook.com",
-        "count": 4
+        "count": 5
       },
       {
         "name": "fb_reel_chd",
-        "count": 2
+        "count": 3
       },
       {
         "name": "fb_reel_dpa",
@@ -305,7 +314,7 @@
       {
         "path": "/",
         "title": "Cozy Home Dispatch — U.S. Pet Care, Vet Alerts & Home Living",
-        "views": 6
+        "views": 15
       },
       {
         "path": "/articles/protecting-ancient-oaks-bringing-the-spirit-of-old-growth-forests-home-e00f0c.html",
@@ -318,6 +327,31 @@
         "views": 3
       },
       {
+        "path": "/kitchen.html",
+        "title": "Kitchen | Cozy Home Dispatch",
+        "views": 3
+      },
+      {
+        "path": "/home-cleaning.html",
+        "title": "Home & Cleaning | Cozy Home Dispatch",
+        "views": 3
+      },
+      {
+        "path": "/articles/rare-earth-mining-threatens-red-panda-habitats-what-u-s-households-can-d-e6e2af.html",
+        "title": "Rare Earth Mining Threatens Red Panda Habitats: What U.S. Households Can Do | Cozy Home Dispatch",
+        "views": 2
+      },
+      {
+        "path": "/articles/what-your-vet-wishes-you-knew-lessons-from-the-exam-room-097d9f.html",
+        "title": "What Your Vet Wishes You Knew: Lessons from the Exam Room | Cozy Home Dispatch",
+        "views": 2
+      },
+      {
+        "path": "/dogs.html",
+        "title": "Dogs | Cozy Home Dispatch",
+        "views": 2
+      },
+      {
         "path": "/articles/why-your-dog-treats-vegetables-like-playmates-lessons-from-spud-the-resc-a7df46.html",
         "title": "Why Your Dog Treats Vegetables Like Playmates: Lessons from Spud the Rescue | Cozy Home Dispatch",
         "views": 2
@@ -328,18 +362,33 @@
         "views": 2
       },
       {
+        "path": "/articles/long-term-shelter-dogs-how-to-support-pups-waiting-years-for-a-home-6c0a2b.html",
+        "title": "Long-Term Shelter Dogs: How to Support Pups Waiting Years for a Home | Cozy Home Dispatch",
+        "views": 1
+      },
+      {
+        "path": "/pet-alerts.html",
+        "title": "Pet Alerts | Cozy Home Dispatch",
+        "views": 1
+      },
+      {
+        "path": "/cats.html",
+        "title": "Cats | Cozy Home Dispatch",
+        "views": 1
+      },
+      {
+        "path": "/articles/indoor-cat-hydration-checklist-fixes-water-bowl-ebaf54.html",
+        "title": "Indoor Cat Hydration Checklist: 6 Fixes When Your Cat Ignores the Water Bowl | Cozy Home Dispatch",
+        "views": 1
+      },
+      {
+        "path": "/articles/kitchen-systems-to-support-a-high-performance-2027-strength-goal-9dfe1b.html",
+        "title": "Kitchen Systems to Support a High-Performance 2027 Strength Goal | Cozy Home Dispatch",
+        "views": 1
+      },
+      {
         "path": "/articles/5-minute-fridge-pantry-door-reset-grocery-waste-9f7fae.html",
         "title": "5-Minute Fridge & Pantry Door Reset to Cut Weekly Grocery Waste | Cozy Home Dispatch",
-        "views": 1
-      },
-      {
-        "path": "/kitchen.html",
-        "title": "Kitchen | Cozy Home Dispatch",
-        "views": 1
-      },
-      {
-        "path": "/home-cleaning.html",
-        "title": "Home & Cleaning | Cozy Home Dispatch",
         "views": 1
       }
     ]
@@ -537,11 +586,39 @@
     },
     {
       "date": "2026-12-11",
-      "fb_posts": 4,
+      "fb_posts": 8,
       "social_posts": 0
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "rss-455dc617",
+      "url": "https://www.facebook.com/1474187715782270_122097012159582136",
+      "posted_at": "2026-12-11T07:20:05Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "hot-2a-2026-12-10-winter-pet-safety",
+      "url": "https://www.facebook.com/1453603421175844_122100573327577241",
+      "posted_at": "2026-12-11T07:18:44Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "rss-f988dfc0",
+      "url": "https://www.facebook.com/1482554574945279_122097527091581730",
+      "posted_at": "2026-12-11T07:17:29Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "rss-40116eac",
+      "url": "https://www.facebook.com/1482554574945279_122097505965581730",
+      "posted_at": "2026-12-11T06:42:03Z"
+    },
     {
       "platform": "facebook",
       "channel": "skl",
