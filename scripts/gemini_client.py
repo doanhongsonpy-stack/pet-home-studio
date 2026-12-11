@@ -86,32 +86,37 @@ class GeminiClient:
         if system_instruction:
             payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
-        url = GEMINI_ENDPOINT_TMPL.format(model=self.model)
-        last_err: Optional[Exception] = None
+        model_candidates: List[str] = []
+        for m in (self.model, "gemini-3.1-flash-lite-preview"):
+            if m and m not in model_candidates:
+                model_candidates.append(m)
 
-        for idx, api_key in enumerate(keys):
-            try:
-                resp = requests.post(
-                    url,
-                    params={"key": api_key},
-                    json=payload,
-                    timeout=self.timeout,
-                )
-                if resp.status_code in (429, 403, 500, 503):
-                    last_err = RuntimeError(f"HTTP {resp.status_code} on key #{idx + 1}")
-                    time.sleep(0.8)
-                    continue
-                resp.raise_for_status()
-                body = resp.json()
-                raw = (
-                    body.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text", "")
-                )
-                return _extract_json(raw)
-            except Exception as exc:
-                last_err = exc
-                time.sleep(0.5)
+        last_err: Optional[Exception] = None
+        for model_name in model_candidates:
+            url = GEMINI_ENDPOINT_TMPL.format(model=model_name)
+            for idx, api_key in enumerate(keys):
+                try:
+                    resp = requests.post(
+                        url,
+                        params={"key": api_key},
+                        json=payload,
+                        timeout=self.timeout,
+                    )
+                    if resp.status_code in (429, 403, 500, 503):
+                        last_err = RuntimeError(f"HTTP {resp.status_code} ({model_name}) on key #{idx + 1}")
+                        time.sleep(0.8)
+                        continue
+                    resp.raise_for_status()
+                    body = resp.json()
+                    raw = (
+                        body.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text", "")
+                    )
+                    return _extract_json(raw)
+                except Exception as exc:
+                    last_err = exc
+                    time.sleep(0.5)
 
         raise RuntimeError(f"All Gemini keys failed: {last_err}")
