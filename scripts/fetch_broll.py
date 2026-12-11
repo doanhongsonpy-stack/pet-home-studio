@@ -62,8 +62,14 @@ def _search_pixabay_videos(query: str, count: int = 3) -> List[str]:
         for hit in resp.json().get("hits", []):
             vids = hit.get("videos", {})
             # Prefer Full HD (large) first to avoid blurry upscaling on 1080x1920 Reels
-            best = vids.get("large") or vids.get("medium") or vids.get("small") or {}
-            mp4 = best.get("url")
+            mp4 = next(
+                (
+                    (vids.get(sz) or {}).get("url")
+                    for sz in ("large", "medium", "small")
+                    if (vids.get(sz) or {}).get("url")
+                ),
+                None,
+            )
             if mp4 and mp4 not in seen:
                 seen.add(mp4)
                 urls.append(mp4)

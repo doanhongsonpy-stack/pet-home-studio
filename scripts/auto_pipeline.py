@@ -162,6 +162,8 @@ Return strictly JSON:
                 channel_name=ch["name"],
                 layout=preferred_layout,
                 cover_image_url=candidate.get("image_url", ""),
+                voiceover_script=script_data.get("voiceover_script", ""),
+                channel_code=code,
             )
 
             post_id = ""

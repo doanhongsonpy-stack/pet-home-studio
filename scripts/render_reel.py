@@ -1,14 +1,14 @@
-"""Render 1080x1920 vertical Reels with dynamic 3-segment overlays, cover photo card, and Kokoro audio."""
+"""Render 1080x1920 Editorial Full-Bleed Reels with 3-beat timing, dynamic keyword captions, and Kokoro audio."""
 
 from __future__ import annotations
 
-import io
+import re
 import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 from config import FONTS_DIR, TMP_DIR
 
@@ -19,10 +19,20 @@ LAYOUT_STYLES = (
     "checklist_overlay",
 )
 
-# Brand palette: Navy #1E2A38, Terracotta #C85A32, Cream #FAF6F0
+# Brand palette: Navy #1E2A38, Terracotta #C85A32, Warm Gold #E09F3E, Cream #FAF6F0
 NAVY = (30, 42, 56)
 TERRACOTTA = (200, 90, 50)
+WARM_GOLD = (224, 159, 62)
 CREAM = (250, 246, 240)
+WHITE = (255, 255, 255)
+
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "for",
+    "from", "get", "has", "have", "how", "if", "in", "into", "is", "it", "its",
+    "just", "more", "most", "not", "of", "on", "or", "out", "over", "so", "that",
+    "the", "their", "them", "then", "there", "these", "this", "to", "up", "was",
+    "what", "when", "which", "who", "why", "will", "with", "you", "your",
+}
 
 FONT_CANDIDATES: Dict[str, List[str]] = {
     "serif": [
@@ -58,7 +68,7 @@ def _wrap_text_px(
     text: str,
     font: ImageFont.FreeTypeFont,
     max_width: int,
-    max_lines: int = 4,
+    max_lines: int = 3,
 ) -> List[str]:
     words = (text or "").strip().split()
     if not words:
@@ -86,219 +96,282 @@ def _measure_line_height(draw: ImageDraw.ImageDraw, font: ImageFont.FreeTypeFont
     return (bbox[3] - bbox[1]) + spacing
 
 
-def _download_cover_card(cover_image_url: str, width: int, height: int) -> Optional[Image.Image]:
-    """Fetch article cover image and frame it as a crisp rounded card."""
-    if not cover_image_url:
-        return None
-    try:
-        resp = requests.get(cover_image_url, timeout=20)
-        resp.raise_for_status()
-        src = Image.open(io.BytesIO(resp.content)).convert("RGBA")
-        fitted = ImageOps.fit(src, (width, height), method=Image.Resampling.LANCZOS)
+def _create_watermark_png(channel_code: str, channel_name: str, out_png: Path) -> Path:
+    """Top-left compact white watermark (~85% opacity) inside safe zone."""
+    label = (channel_code or "").strip().upper()
+    if not label:
+        words = [w[0] for w in (channel_name or "CHD").split() if w]
+        label = "".join(words[:3]).upper() or "CHD"
 
-        mask = Image.new("L", (width, height), 0)
-        mdraw = ImageDraw.Draw(mask)
-        mdraw.rounded_rectangle([(0, 0), (width - 1, height - 1)], radius=24, fill=255)
-
-        card = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        card.paste(fitted, (0, 0), mask)
-
-        bdraw = ImageDraw.Draw(card)
-        bdraw.rounded_rectangle(
-            [(1, 1), (width - 2, height - 2)],
-            radius=24,
-            outline=(*CREAM, 215),
-            width=3,
-        )
-        return card
-    except Exception as exc:
-        print(f"[render_reel] Cover card skipped: {exc}")
-        return None
+    img = Image.new("RGBA", (260, 76), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font = _load_font("sans", 34)
+    draw.text((14, 14), label, fill=(0, 0, 0, 120), font=font)
+    draw.text((12, 12), label, fill=(255, 255, 255, 217), font=font)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png, format="PNG")
+    return out_png
 
 
-def _draw_point_badge(
-    draw: ImageDraw.ImageDraw,
-    x: int,
-    y: int,
-    size: int,
-    idx: int,
-    is_checklist: bool,
-    is_active: bool,
-    num_font: ImageFont.FreeTypeFont,
-) -> None:
-    fill_color = (*TERRACOTTA, 255) if is_active else (58, 76, 96, 225)
-    outline_color = (*CREAM, 230) if is_active else (*CREAM, 90)
-    draw.ellipse([(x, y), (x + size, y + size)], fill=fill_color, outline=outline_color, width=2)
-    if is_checklist:
-        # Crisp vector checkmark inside circle
-        p1 = (x + int(size * 0.24), y + int(size * 0.54))
-        p2 = (x + int(size * 0.43), y + int(size * 0.72))
-        p3 = (x + int(size * 0.76), y + int(size * 0.31))
-        draw.line([p1, p2, p3], fill=(*CREAM, 255), width=4)
-    else:
-        label = str(idx + 1)
-        nb = draw.textbbox((0, 0), label, font=num_font)
-        nw, nh = nb[2] - nb[0], nb[3] - nb[1]
-        draw.text(
-            (x + (size - nw) // 2, y + (size - nh) // 2 - 2),
-            label,
-            fill=(*CREAM, 255),
-            font=num_font,
-        )
-
-
-def _create_overlay_png(
+def _create_hook_overlay_png(
     hook_text: str,
+    channel_name: str,
+    out_png: Path,
+) -> Path:
+    """Beat 1 (0.0s - 4.0s): Smooth bottom 35% dark gradient + Page kicker + bold uppercase title."""
+    w, h = 1080, 1920
+    arr = np.zeros((h, w, 4), dtype=np.uint8)
+    grad_start = int(h * 0.58)  # fades smoothly across bottom ~42% (strongest in lower 35%)
+    ys = np.arange(grad_start, h, dtype=np.float32)
+    t = (ys - grad_start) / float(h - grad_start)
+    alphas = np.clip((t ** 1.35) * 232.0, 0, 232).astype(np.uint8)
+    arr[grad_start:, :, 3] = alphas[:, None]
+
+    img = Image.fromarray(arr, mode="RGBA")
+    draw = ImageDraw.Draw(img)
+
+    safe_max_w = 880
+    page_txt = (channel_name or "COZY HOME DISPATCH").strip().upper()
+    page_font = _load_font("sans", 28)
+
+    title_upper = (hook_text or "").strip().upper()
+    hl_font = _load_font("serif", 66)
+    lines = _wrap_text_px(draw, title_upper, hl_font, safe_max_w, max_lines=3)
+    if len(lines) > 2:
+        hl_font = _load_font("serif", 58)
+        lines = _wrap_text_px(draw, title_upper, hl_font, safe_max_w, max_lines=3)
+
+    hl_step = _measure_line_height(draw, hl_font, spacing=14)
+    block_bottom = 1600
+    hl_block_h = max(len(lines), 1) * hl_step
+    title_top = block_bottom - hl_block_h
+    rule_y = title_top - 22
+    page_y = rule_y - 44
+
+    # Centered Page label + terracotta divider rule
+    pb = draw.textbbox((0, 0), page_txt, font=page_font)
+    pw = pb[2] - pb[0]
+    draw.text(((w - pw) // 2 + 2, page_y + 2), page_txt, fill=(0, 0, 0, 180), font=page_font)
+    draw.text(((w - pw) // 2, page_y), page_txt, fill=(*CREAM, 245), font=page_font)
+
+    rule_w = 110
+    draw.rounded_rectangle(
+        [((w - rule_w) // 2, rule_y), ((w + rule_w) // 2, rule_y + 5)],
+        radius=3,
+        fill=(*TERRACOTTA, 255),
+    )
+
+    # Centered bold uppercase headline
+    cy = title_top
+    for line in lines:
+        lb = draw.textbbox((0, 0), line, font=hl_font)
+        lw = lb[2] - lb[0]
+        lx = (w - lw) // 2
+        draw.text((lx + 3, cy + 3), line, fill=(0, 0, 0, 195), font=hl_font)
+        draw.text((lx, cy), line, fill=(*WHITE, 255), font=hl_font)
+        cy += hl_step
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png, format="PNG")
+    return out_png
+
+
+def _chunk_caption_words(text: str, min_words: int = 2, max_words: int = 4) -> List[List[str]]:
+    raw_words = [w for w in re.split(r"\s+", (text or "").strip()) if w]
+    if not raw_words:
+        return []
+    chunks: List[List[str]] = []
+    idx = 0
+    n = len(raw_words)
+    while idx < n:
+        rem = n - idx
+        if rem <= max_words:
+            take = rem
+        elif rem == max_words + 1:
+            take = 3
+        else:
+            take = 3 if (len(chunks) % 2 == 0) else 4
+            if take < min_words:
+                take = min_words
+        chunks.append(raw_words[idx : idx + take])
+        idx += take
+    return chunks
+
+
+def _pick_keyword_index(words: List[str]) -> int:
+    best_idx = 0
+    best_score = -1
+    for i, w in enumerate(words):
+        clean = re.sub(r"[^A-Za-z0-9]", "", w).lower()
+        score = len(clean)
+        if any(ch.isdigit() for ch in clean):
+            score += 8
+        if clean in STOPWORDS or len(clean) <= 2:
+            score -= 10
+        if score > best_score:
+            best_score = score
+            best_idx = i
+    return best_idx
+
+
+def _render_subtitle_png(
+    words: List[str],
+    highlight_color: Tuple[int, int, int],
+    out_png: Path,
+) -> Path:
+    """Render 1080x220 transparent single-line uppercase caption with keyword highlight pill."""
+    w, h = 1080, 220
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    upper_words = [wd.upper() for wd in words]
+    kw_idx = _pick_keyword_index(upper_words)
+
+    font_size = 56
+    font = _load_font("sans", font_size)
+    space_w = 18
+    pad_x = 16
+    pad_y = 10
+    max_line_w = 900
+
+    while font_size > 38:
+        font = _load_font("sans", font_size)
+        widths = [draw.textbbox((0, 0), wd, font=font)[2] - draw.textbbox((0, 0), wd, font=font)[0] for wd in upper_words]
+        total_w = sum(widths) + space_w * max(len(upper_words) - 1, 0) + pad_x * 2
+        if total_w <= max_line_w:
+            break
+        font_size -= 4
+
+    widths = [draw.textbbox((0, 0), wd, font=font)[2] - draw.textbbox((0, 0), wd, font=font)[0] for wd in upper_words]
+    sample_box = draw.textbbox((0, 0), "AG", font=font)
+    text_h = sample_box[3] - sample_box[1]
+    total_w = sum(widths) + space_w * max(len(upper_words) - 1, 0)
+
+    cur_x = (w - total_w) // 2
+    text_y = (h - text_h) // 2 - sample_box[1]
+
+    for i, wd in enumerate(upper_words):
+        wd_w = widths[i]
+        if i == kw_idx:
+            pill_box = [
+                (cur_x - pad_x, (h - text_h) // 2 - pad_y),
+                (cur_x + wd_w + pad_x, (h + text_h) // 2 + pad_y),
+            ]
+            draw.rounded_rectangle(pill_box, radius=14, fill=(*highlight_color, 250))
+            draw.text(
+                (cur_x, text_y),
+                wd,
+                fill=(*WHITE, 255),
+                font=font,
+                stroke_width=3,
+                stroke_fill=(0, 0, 0, 210),
+            )
+        else:
+            draw.text(
+                (cur_x, text_y),
+                wd,
+                fill=(*WHITE, 255),
+                font=font,
+                stroke_width=6,
+                stroke_fill=(0, 0, 0, 245),
+            )
+        cur_x += wd_w + space_w
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png, format="PNG")
+    return out_png
+
+
+def _build_timed_subtitles(
+    voiceover_script: str,
     caption_points: List[str],
+    audio_duration: float,
+    work_dir: Path,
+) -> List[Tuple[Path, float, float]]:
+    """Beat 2 (4.0s to audio_duration): split speech into 2-4 word keyword-highlighted chunks."""
+    source_text = (voiceover_script or "").strip()
+    if not source_text:
+        source_text = ". ".join(str(p).strip() for p in (caption_points or []) if str(p).strip())
+    chunks = _chunk_caption_words(source_text, min_words=2, max_words=4)
+    if not chunks or audio_duration <= 4.3:
+        return []
+
+    total_words = sum(len(c) for c in chunks)
+    timed: List[Tuple[Path, float, float]] = []
+    cur_t = 0.0
+    sub_idx = 0
+    for words in chunks:
+        dur = max(0.45, audio_duration * (len(words) / float(total_words)))
+        start_t = cur_t
+        end_t = min(audio_duration, cur_t + dur)
+        cur_t = end_t
+        if end_t <= 4.05:
+            continue
+        adj_start = max(4.0, start_t)
+        if end_t - adj_start < 0.35:
+            continue
+        highlight_color = TERRACOTTA if (sub_idx % 2 == 0) else WARM_GOLD
+        sub_png = _render_subtitle_png(words, highlight_color, work_dir / f"sub_{sub_idx:03d}.png")
+        timed.append((sub_png, adj_start, end_t))
+        sub_idx += 1
+    return timed
+
+
+def _create_outro_card_png(
     channel_name: str,
     layout: str,
     out_png: Path,
-    segment_idx: int = 0,
-    total_segments: int = 3,
-    cover_image_url: str = "",
 ) -> Path:
-    """Build transparent 1080x1920 PNG overlay inside Facebook Reels safe zones."""
-    chosen = layout if layout in LAYOUT_STYLES else "split_headline"
-    img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    """Beat 3 (final 2.5s): Deep Navy #1E2A38 brand card with Cream headline & white pill CTA."""
+    w, h = 1080, 1920
+    img = Image.new("RGB", (w, h), NAVY)
     draw = ImageDraw.Draw(img)
 
-    # Safe zone: x=68..910 (avoids right-side FB Reels icons); y=150..1620 (avoids bottom UI)
-    card_left = 68
-    card_right = 910
-    inner_left = card_left + 34
-    text_max_w = (card_right - 34) - inner_left  # 774px
-
-    layout_themes: Dict[str, Tuple[Tuple[int, int, int, int], Tuple[int, int, int, int]]] = {
-        "split_headline": ((*NAVY, 232), (*TERRACOTTA, 255)),
-        "alert_banner": ((164, 48, 36, 238), (*CREAM, 255)),
-        "caption_card": ((24, 34, 48, 232), (*TERRACOTTA, 255)),
-        "checklist_overlay": ((28, 72, 60, 234), (*TERRACOTTA, 255)),
-    }
-    top_bg, accent_bar = layout_themes[chosen]
-
-    badge_font = _load_font("sans", 28)
-    headline_font = _load_font("serif", 68)
-    headline_lines = _wrap_text_px(draw, hook_text, headline_font, text_max_w, max_lines=3)
-    if len(headline_lines) > 2:
-        headline_font = _load_font("serif", 60)
-        headline_lines = _wrap_text_px(draw, hook_text, headline_font, text_max_w, max_lines=3)
-
-    hl_step = _measure_line_height(draw, headline_font, spacing=12)
-    top_y = 148
-    badge_h = 44
-    top_pad = 26
-    hl_block_h = max(len(headline_lines), 1) * hl_step
-    top_card_bottom = min(top_y + top_pad + badge_h + 18 + hl_block_h + 22, 560)
-
-    draw.rounded_rectangle(
-        [(card_left, top_y), (card_right, top_card_bottom)],
-        radius=28,
-        fill=top_bg,
-        outline=(*CREAM, 95),
-        width=2,
+    title_lines = (
+        ["STAY INFORMED."]
+        if layout == "alert_banner"
+        else ["SMART HOME &", "PET TIPS."]
     )
+    hl_font = _load_font("serif", 76)
+    page_font = _load_font("sans", 34)
+    btn_font = _load_font("sans", 28)
+
+    # Top accent line
+    rule_w = 110
+    draw.rounded_rectangle([((w - rule_w) // 2, 720), ((w + rule_w) // 2, 726)], radius=3, fill=TERRACOTTA)
+
+    # Large Cream headline
+    cy = 770
+    hl_step = _measure_line_height(draw, hl_font, spacing=16)
+    for line in title_lines:
+        lb = draw.textbbox((0, 0), line, font=hl_font)
+        lw = lb[2] - lb[0]
+        draw.text(((w - lw) // 2, cy), line, fill=CREAM, font=hl_font)
+        cy += hl_step
+
+    # Channel name
+    page_txt = (channel_name or "COZY HOME DISPATCH").strip().upper()
+    pb = draw.textbbox((0, 0), page_txt, font=page_font)
+    pw = pb[2] - pb[0]
+    page_y = cy + 22
+    draw.text(((w - pw) // 2, page_y), page_txt, fill=(214, 206, 196), font=page_font)
+
+    # White rounded pill CTA button
+    btn_txt = "READ FULL GUIDE IN COMMENTS"
+    bb = draw.textbbox((0, 0), btn_txt, font=btn_font)
+    bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+    btn_w = bw + 76
+    btn_h = bh + 44
+    bx0 = (w - btn_w) // 2
+    by0 = page_y + 92
     draw.rounded_rectangle(
-        [(card_left + 12, top_y + 22), (card_left + 22, top_card_bottom - 22)],
-        radius=5,
-        fill=accent_bar,
-    )
-
-    badge_txt = (channel_name or "COZY HOME DISPATCH").upper()
-    badge_bbox = draw.textbbox((0, 0), badge_txt, font=badge_font)
-    pill_w = min((badge_bbox[2] - badge_bbox[0]) + 34, text_max_w)
-    draw.rounded_rectangle(
-        [(inner_left, top_y + top_pad), (inner_left + pill_w, top_y + top_pad + badge_h)],
-        radius=12,
-        fill=(*TERRACOTTA, 255) if chosen != "alert_banner" else (*NAVY, 255),
-    )
-    draw.text((inner_left + 17, top_y + top_pad + 8), badge_txt, fill=(*CREAM, 255), font=badge_font)
-
-    hy = top_y + top_pad + badge_h + 18
-    for line in headline_lines:
-        draw.text((inner_left, hy), line, fill=(*CREAM, 255), font=headline_font)
-        hy += hl_step
-
-    # Bottom takeaway card (y <= 1620)
-    badge_size = 38
-    pt_text_x = inner_left + badge_size + 16
-    pt_text_max_w = (card_right - 34) - pt_text_x
-    cap_font = _load_font("sans", 40)
-    cap_step = _measure_line_height(draw, cap_font, spacing=8)
-    num_font = _load_font("sans", 22)
-    cta_font = _load_font("sans", 30)
-
-    clean_pts = [str(pt).replace("[CHECK]", "").strip() for pt in (caption_points or [])[:3] if str(pt).strip()]
-    rendered_points: List[List[str]] = []
-    for pt in clean_pts:
-        pts_lines = _wrap_text_px(draw, pt, cap_font, pt_text_max_w, max_lines=2)
-        if pts_lines:
-            rendered_points.append(pts_lines)
-
-    row_gap = 18
-    pts_block_h = sum(max(len(pl) * cap_step, badge_size) for pl in rendered_points) + max(len(rendered_points) - 1, 0) * row_gap
-    bottom_limit = 1620
-    cta_block_h = 64
-    bottom_card_top = max(1060, bottom_limit - (28 + pts_block_h + 18 + cta_block_h + 22))
-
-    # Segment 0: insert sharp article cover photo cleanly between top & bottom cards
-    if segment_idx == 0 and cover_image_url:
-        avail_h = (bottom_card_top - 22) - (top_card_bottom + 22)
-        if avail_h >= 260:
-            card_w = card_right - card_left
-            card_h = min(468, avail_h)
-            cover_card = _download_cover_card(cover_image_url, card_w, card_h)
-            if cover_card is not None:
-                paste_y = top_card_bottom + 22 + (avail_h - card_h) // 2
-                img.paste(cover_card, (card_left, paste_y), cover_card)
-
-    draw.rounded_rectangle(
-        [(card_left, bottom_card_top), (card_right, bottom_limit)],
-        radius=28,
-        fill=(*NAVY, 232),
-        outline=(*TERRACOTTA, 195),
+        [(bx0, by0), (bx0 + btn_w, by0 + btn_h)],
+        radius=999,
+        fill=(42, 57, 74),
+        outline=WHITE,
         width=3,
     )
-
-    cy = bottom_card_top + 26
-    is_checklist = chosen == "checklist_overlay"
-    for p_idx, pl in enumerate(rendered_points):
-        is_active = p_idx == (segment_idx % max(len(rendered_points), 1))
-        row_h = max(len(pl) * cap_step, badge_size)
-        if is_active:
-            draw.rounded_rectangle(
-                [(card_left + 18, cy - 8), (card_right - 18, cy + row_h + 4)],
-                radius=16,
-                fill=(*TERRACOTTA, 48),
-                outline=(*TERRACOTTA, 145),
-                width=2,
-            )
-        _draw_point_badge(draw, inner_left, cy + 4, badge_size, p_idx, is_checklist, is_active, num_font)
-        txt_fill = (255, 255, 255, 255) if is_active else (232, 224, 214, 210)
-        ly = cy
-        for line in pl:
-            draw.text((pt_text_x, ly), line, fill=txt_fill, font=cap_font)
-            ly += cap_step
-        cy += row_h + row_gap
-
-    cta_y = bottom_limit - 72
-    draw.line([(inner_left, cta_y - 12), (card_right - 34, cta_y - 12)], fill=(*TERRACOTTA, 190), width=2)
-    draw.text(
-        (inner_left, cta_y),
-        "Full guide + link in first comment",
-        fill=(255, 204, 153, 255),
-        font=cta_font,
-    )
-
-    # Progress bar along bottom of takeaway card
-    bar_y = bottom_limit - 22
-    bar_w = (card_right - 34) - inner_left
-    prog = min(1.0, (segment_idx + 1) / max(total_segments, 1))
-    draw.rounded_rectangle([(inner_left, bar_y), (inner_left + bar_w, bar_y + 8)], radius=4, fill=(55, 68, 84, 210))
-    draw.rounded_rectangle(
-        [(inner_left, bar_y), (inner_left + max(24, int(bar_w * prog)), bar_y + 8)],
-        radius=4,
-        fill=(*TERRACOTTA, 255),
-    )
+    draw.text((bx0 + 38, by0 + (btn_h - bh) // 2 - bb[1]), btn_txt, fill=WHITE, font=btn_font)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png, format="PNG")
@@ -314,70 +387,138 @@ def render_reel_mp4(
     caption_points: List[str],
     channel_name: str,
     layout: str,
-    cover_image_url: str = "",
+    cover_image_url: str = "",  # kept for backward compatibility
+    voiceover_script: str = "",
+    channel_code: str = "",
 ) -> Path:
-    """Stitch 3 B-roll clips to 1080x1920 with 3 dynamic overlays, cover card, and Kokoro audio."""
+    """Render Editorial Full-Bleed 1080x1920 Reel: 0-4s Hook -> 4s+ dynamic captions -> 2.5s Outro."""
     if len(broll_clips) < 1:
         raise ValueError("At least 1 B-roll clip is required (3 recommended).")
 
     work_dir = TMP_DIR / "renders" / job_id
     work_dir.mkdir(parents=True, exist_ok=True)
 
+    # 1. Normalize 3 full-bleed B-roll clips spanning audio_duration
     clips_to_use = (broll_clips * 3)[:3]
     per_clip_dur = max(round(audio_duration / 3.0, 2), 2.5)
-    seg_paths: List[Path] = []
-
+    norm_paths: List[Path] = []
     for idx, clip in enumerate(clips_to_use):
-        overlay_png = _create_overlay_png(
-            hook_text=hook_text,
-            caption_points=caption_points,
-            channel_name=channel_name,
-            layout=layout,
-            out_png=work_dir / f"overlay_{idx}.png",
-            segment_idx=idx,
-            total_segments=len(clips_to_use),
-            cover_image_url=cover_image_url if idx == 0 else "",
+        norm_out = work_dir / f"norm_{idx}.mp4"
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-stream_loop", "-1",
+                "-i", str(clip),
+                "-t", str(per_clip_dur),
+                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.04:contrast=1.05,fps=30,setsar=1",
+                "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+                str(norm_out),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
         )
-        seg_out = work_dir / f"seg_{idx}.mp4"
-        cmd_seg = [
-            "ffmpeg", "-y",
-            "-stream_loop", "-1",
-            "-i", str(clip),
-            "-i", str(overlay_png),
-            "-t", str(per_clip_dur),
-            "-filter_complex",
-            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.05:contrast=1.04,fps=30[bg];[bg][1:v]overlay=0:0[v]",
-            "-map", "[v]",
-            "-an",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
-            str(seg_out),
-        ]
-        subprocess.run(cmd_seg, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        seg_paths.append(seg_out)
+        norm_paths.append(norm_out)
 
-    concat_txt = work_dir / "concat.txt"
-    concat_txt.write_text(
-        "\n".join([f"file '{p.resolve().as_posix()}'" for p in seg_paths]),
+    concat_broll_txt = work_dir / "concat_broll.txt"
+    concat_broll_txt.write_text(
+        "\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_paths),
         encoding="utf-8",
     )
-    stitched_mp4 = work_dir / "stitched.mp4"
+    broll_base = work_dir / "broll_base.mp4"
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(stitched_mp4)],
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_broll_txt), "-c", "copy", str(broll_base)],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
 
+    # 2. Build PNG assets: Watermark + Hook (0-4s) + Dynamic Subtitles (4s+)
+    watermark_png = _create_watermark_png(channel_code, channel_name, work_dir / "watermark.png")
+    hook_png = _create_hook_overlay_png(hook_text, channel_name, work_dir / "hook.png")
+    sub_items = _build_timed_subtitles(voiceover_script, caption_points, audio_duration, work_dir)
+
+    cmd_overlay: List[str] = ["ffmpeg", "-y", "-i", str(broll_base), "-i", str(watermark_png), "-i", str(hook_png)]
+    for sub_png, _, _ in sub_items:
+        cmd_overlay.extend(["-i", str(sub_png)])
+
+    filter_lines: List[str] = [
+        "[0:v][1:v]overlay=x=64:y=132[v_wm]",
+        "[v_wm][2:v]overlay=x=0:y=0:enable='between(t,0,4.0)'[v_0]",
+    ]
+    prev_label = "v_0"
+    for idx, (_, start_t, end_t) in enumerate(sub_items):
+        inp_idx = 3 + idx
+        next_label = f"v_{idx + 1}"
+        filter_lines.append(
+            f"[{prev_label}][{inp_idx}:v]overlay=x=0:y=1270:enable='between(t,{start_t:.2f},{end_t:.2f})'[{next_label}]"
+        )
+        prev_label = next_label
+
+    main_overlayed = work_dir / "main_overlayed.mp4"
+    subprocess.run(
+        cmd_overlay
+        + [
+            "-filter_complex", ";".join(filter_lines),
+            "-map", f"[{prev_label}]",
+            "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+            str(main_overlayed),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    # 3. Beat 3: 2.5s Outro Brand Card (#1E2A38)
+    outro_dur = 2.5
+    outro_png = _create_outro_card_png(channel_name, layout, work_dir / "outro.png")
+    outro_mp4 = work_dir / "outro.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-loop", "1",
+            "-i", str(outro_png),
+            "-t", str(outro_dur),
+            "-vf", "scale=1080:1920,fps=30,setsar=1",
+            "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+            str(outro_mp4),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    # 4. Concat main + outro, overlay top 6px #C85A32 progress bar, mux padded Kokoro audio
+    joined_txt = work_dir / "concat_all.txt"
+    joined_txt.write_text(
+        f"file '{main_overlayed.resolve().as_posix()}'\nfile '{outro_mp4.resolve().as_posix()}'",
+        encoding="utf-8",
+    )
+    joined_mp4 = work_dir / "joined.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(joined_txt), "-c", "copy", str(joined_mp4)],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    total_dur = max(audio_duration + outro_dur, per_clip_dur * 3 + outro_dur)
     final_mp4 = work_dir / f"{job_id}_reel.mp4"
     subprocess.run(
         [
             "ffmpeg", "-y",
-            "-i", str(stitched_mp4),
+            "-i", str(joined_mp4),
             "-i", str(audio_wav),
-            "-map", "0:v",
+            "-filter_complex",
+            f"color=c=0xC85A32:s=1080x6:r=30:d={total_dur:.2f}[bar];[0:v][bar]overlay=x='-W+(t/{total_dur:.2f})*W':y=0[v]",
+            "-map", "[v]",
             "-map", "1:a",
+            "-af", f"apad=pad_dur={outro_dur}",
             "-shortest",
-            "-c:v", "copy",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k",
             str(final_mp4),
         ],
