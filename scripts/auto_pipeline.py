@@ -119,6 +119,11 @@ Winning topic angles for this page: {', '.join(winning_topics) if winning_topics
 Article Title: {candidate['title']}
 Article Summary: {candidate.get('excerpt', '')}
 
+Rules:
+- ALL 3 caption_points MUST come strictly from this specific article's topic (NEVER invent unrelated pet/cleaning tips).
+- Keep each caption_point concise (28-52 characters, no "[CHECK]" prefix).
+- broll_query must be a concrete 2-3 word visual stock video search phrase matching this article.
+
 Return strictly JSON:
 {{
   "hook_text": "Punchy 6-10 word on-screen headline",
@@ -129,7 +134,7 @@ Return strictly JSON:
 }}"""
 
         try:
-            script_data = gemini.generate_json(prompt, max_output_tokens=1280, temperature=0.5)
+            script_data = gemini.generate_json(prompt, max_output_tokens=1280, temperature=0.45)
             job_id = f"{code}-{hashlib.md5(candidate['id'].encode()).hexdigest()[:6]}"
 
             wav_path, dur = synthesize_voiceover(
@@ -137,7 +142,12 @@ Return strictly JSON:
                 ch.get("voice", "af_heart"),
                 TMP_DIR / "audio" / f"{job_id}.wav",
             )
-            clips = download_broll_clips(script_data.get("broll_query", "pet home"), job_id, 3)
+            clips = download_broll_clips(
+                script_data.get("broll_query", "pet home"),
+                job_id,
+                3,
+                category=candidate.get("category", "pet"),
+            )
             if not clips:
                 print(f"[auto_pipeline] No B-roll clips found for {job_id}; skipping.")
                 continue
@@ -151,6 +161,7 @@ Return strictly JSON:
                 caption_points=script_data.get("caption_points", []),
                 channel_name=ch["name"],
                 layout=preferred_layout,
+                cover_image_url=candidate.get("image_url", ""),
             )
 
             post_id = ""
