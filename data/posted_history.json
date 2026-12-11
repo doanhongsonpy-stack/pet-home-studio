@@ -278,5 +278,61 @@
     "comment_id": "122106823191570775_1990729395673008",
     "permalink_url": "/reel/1821943982364221/",
     "posted_at": "2026-12-11T10:58:19Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-578348df",
+    "article_title": "Nurturing the Bond Between Rescue Kittens and Infants Safely",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 13,
+    "video_id": "1154915754193717",
+    "composite_post_id": "1482554574945279_122097724761581730",
+    "comment_id": "122097724761581730_1722773315857517",
+    "permalink_url": "/reel/1154915754193717/",
+    "posted_at": "2026-12-11T13:17:34Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-578348df",
+    "article_title": "Nurturing the Bond Between Rescue Kittens and Infants Safely",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 13,
+    "video_id": "1196736173313107",
+    "composite_post_id": "1453603421175844_122100848241577241",
+    "comment_id": "122100848241577241_28467933526215587",
+    "permalink_url": "/reel/1196736173313107/",
+    "posted_at": "2026-12-11T13:18:50Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-7ff464e9",
+    "article_title": "Amazon Super Saturday Sales: Last-Minute Kitchen and Home Upgrades",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 13,
+    "video_id": "2701760053616546",
+    "composite_post_id": "1474187715782270_122097216093582136",
+    "comment_id": "122097216093582136_1639447937378367",
+    "permalink_url": "/reel/2701760053616546/",
+    "posted_at": "2026-12-11T13:20:01Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-9c759160",
+    "article_title": "Smart Year-End Home Upgrades: How to Source Lasting Quality on a Budget",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 13,
+    "video_id": "2371864280238317",
+    "composite_post_id": "1412863101919331_122106917085570775",
+    "comment_id": "122106917085570775_1868069657800859",
+    "permalink_url": "/reel/2371864280238317/",
+    "posted_at": "2026-12-11T13:21:17Z"
   }
 ]
