@@ -1,56 +1,106 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-11T21:59:25Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
-      "best_hours_utc": [14, 18, 22, 2],
-      "winning_topics": ["pet safety", "home reset", "cleaning checklist"],
+      "best_hours_utc": [
+        6,
+        7,
+        13
+      ],
+      "winning_topics": [
+        "Rare Earth Mining and Red Panda Habitats",
+        "Holiday Wildlife and Pet Safety",
+        "Rescue Kittens and Infant Bonding"
+      ],
       "avg_retention_pct": 0.0
     },
     "dpa": {
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
-      "best_hours_utc": [14, 18, 22, 2],
-      "winning_topics": ["dog safety", "paw care", "recall alert"],
+      "best_hours_utc": [
+        7,
+        10
+      ],
+      "winning_topics": [
+        "Finding the Hidden Heart in Shelter Dogs: A Lesson from a Patient Pit Bull",
+        "Winter De-Icer & Holiday Food Alert: Protecting U.S. Dogs and Cats in December"
+      ],
       "avg_retention_pct": 0.0
     },
     "cci": {
       "preferred_layout": "caption_card",
       "hook_style": "curiosity",
-      "best_hours_utc": [14, 18, 22, 2],
-      "winning_topics": ["indoor cat", "litter odor", "feline hydration"],
+      "best_hours_utc": [
+        14,
+        18,
+        22,
+        2
+      ],
+      "winning_topics": [
+        "indoor cat",
+        "litter odor",
+        "feline hydration"
+      ],
       "avg_retention_pct": 0.0
     },
     "cch": {
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
-      "best_hours_utc": [14, 18, 22, 2],
-      "winning_topics": ["pet hair", "odor removal", "floor care"],
+      "best_hours_utc": [
+        7
+      ],
+      "winning_topics": [
+        "Managing Rising Household Costs: Smart Kitchen Strategies for Memphis Residents"
+      ],
       "avg_retention_pct": 0.0
     },
     "skl": {
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
-      "best_hours_utc": [14, 18, 22, 2],
-      "winning_topics": ["kitchen appliance", "pantry organization", "energy saving"],
+      "best_hours_utc": [
+        1
+      ],
+      "winning_topics": [
+        "Amazon Super Saturday Sales: Smart Kitchen Upgrades for the Holidays"
+      ],
       "avg_retention_pct": 0.0
     },
     "ehd": {
       "caption_style": "practical_checklist",
       "hook_angle": "relatable_question",
-      "best_hours_utc": [14, 22],
-      "winning_topics": ["daily routine", "cozy home", "pet care"],
+      "best_hours_utc": [
+        14,
+        22
+      ],
+      "winning_topics": [
+        "daily routine",
+        "cozy home",
+        "pet care"
+      ],
       "avg_engagement": 0.0
     }
   },
   "bluesky": {
-    "updated_at": null,
-    "winning_angles": ["actionable_tip", "safety_alert", "myth_buster"],
-    "best_hashtags": ["#PetSafety", "#HomeTips", "#CleanHome"],
-    "top_categories": ["pet", "home"],
-    "hook_template": "Quick U.S. check: {hook_detail}",
+    "updated_at": "2026-12-11T21:59:25Z",
+    "winning_angles": [
+      "Practical pet-parenting solutions for household transitions",
+      "Emotional advocacy for shelter animals and breed awareness",
+      "Responsible exotic pet ownership and environmental safety",
+      "Grief and behavioral psychology for rescue animals"
+    ],
+    "best_hashtags": [
+      "#PetSafety",
+      "#HomeTips",
+      "#CleanHome"
+    ],
+    "top_categories": [
+      "pet",
+      "home"
+    ],
+    "hook_template": "Quick U.S. check: is your [subject] [action/problem]?",
     "avg_score": 0.0
   }
 }
