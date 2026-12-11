@@ -145,7 +145,7 @@ Return strictly JSON:
             clips = download_broll_clips(
                 script_data.get("broll_query", "pet home"),
                 job_id,
-                3,
+                5,
                 category=candidate.get("category", "pet"),
             )
             if not clips:

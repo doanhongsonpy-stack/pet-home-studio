@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from config import FONTS_DIR, TMP_DIR
+from config import ASSETS_DIR, FONTS_DIR, TMP_DIR
 
 LAYOUT_STYLES = (
     "split_headline",
@@ -220,7 +220,7 @@ def _create_hook_overlay_png(
     """Beat 1 (0.0s - 4.0s): Smooth bottom 35% dark gradient + Page kicker + bold uppercase title."""
     w, h = 1080, 1920
     arr = np.zeros((h, w, 4), dtype=np.uint8)
-    grad_start = int(h * 0.58)  # fades smoothly across bottom ~42% (strongest in lower 35%)
+    grad_start = int(h * 0.54)  # fades smoothly across bottom ~46% for clean mobile contrast
     ys = np.arange(grad_start, h, dtype=np.float32)
     t = (ys - grad_start) / float(h - grad_start)
     alphas = np.clip((t ** 1.35) * 232.0, 0, 232).astype(np.uint8)
@@ -241,7 +241,7 @@ def _create_hook_overlay_png(
         lines = _wrap_text_px(draw, title_upper, hl_font, safe_max_w, max_lines=3)
 
     hl_step = _measure_line_height(draw, hl_font, spacing=14)
-    block_bottom = 1600
+    block_bottom = 1470
     hl_block_h = max(len(lines), 1) * hl_step
     title_top = block_bottom - hl_block_h
     rule_y = title_top - 22
@@ -381,13 +381,23 @@ def _render_subtitle_png(
     return out_png
 
 
+def _word_speech_weight(word: str) -> float:
+    clean = re.sub(r"[^A-Za-z0-9]", "", word)
+    w = max(3.0, len(clean) * 0.65)
+    if word.endswith((".", "!", "?")):
+        w += 6.5
+    elif word.endswith((",", ";", ":")):
+        w += 3.5
+    return w
+
+
 def _build_timed_subtitles(
     voiceover_script: str,
     caption_points: List[str],
     audio_duration: float,
     work_dir: Path,
 ) -> List[Tuple[Path, float, float]]:
-    """Beat 2 (4.0s to audio_duration): split speech into 2-4 word keyword-highlighted chunks."""
+    """Beat 2 (4.0s to audio_duration): split speech into 2-4 word punctuation-weighted chunks."""
     source_text = (voiceover_script or "").strip()
     if not source_text:
         source_text = ". ".join(str(p).strip() for p in (caption_points or []) if str(p).strip())
@@ -395,12 +405,13 @@ def _build_timed_subtitles(
     if not chunks or audio_duration <= 4.3:
         return []
 
-    total_words = sum(len(c) for c in chunks)
+    chunk_weights = [sum(_word_speech_weight(wd) for wd in c) for c in chunks]
+    total_weight = sum(chunk_weights) or 1.0
     timed: List[Tuple[Path, float, float]] = []
     cur_t = 0.0
     sub_idx = 0
-    for words in chunks:
-        dur = max(0.45, audio_duration * (len(words) / float(total_words)))
+    for words, weight in zip(chunks, chunk_weights):
+        dur = max(0.45, audio_duration * (weight / total_weight))
         start_t = cur_t
         end_t = min(audio_duration, cur_t + dur)
         cur_t = end_t
@@ -499,9 +510,11 @@ def render_reel_mp4(
     work_dir = TMP_DIR / "renders" / job_id
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Normalize 3 full-bleed B-roll clips spanning audio_duration
-    clips_to_use = (broll_clips * 3)[:3]
-    per_clip_dur = max(round(audio_duration / 3.0, 2), 2.5)
+    # 1. Normalize 5 full-bleed B-roll clips & join with 0.25s smooth crossfades
+    num_clips = 5
+    xfade_dur = 0.25
+    clips_to_use = (broll_clips * num_clips)[:num_clips]
+    per_clip_dur = max(round((audio_duration + xfade_dur * (num_clips - 1)) / num_clips, 2), 2.5)
     norm_paths: List[Path] = []
     for idx, clip in enumerate(clips_to_use):
         norm_out = work_dir / f"norm_{idx}.mp4"
@@ -511,7 +524,8 @@ def render_reel_mp4(
                 "-stream_loop", "-1",
                 "-i", str(clip),
                 "-t", str(per_clip_dur),
-                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.04:contrast=1.05,fps=30,setsar=1",
+                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.04:contrast=1.05,fps=30,settb=AVTB,setsar=1",
+                "-r", "30",
                 "-an",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
                 str(norm_out),
@@ -522,18 +536,33 @@ def render_reel_mp4(
         )
         norm_paths.append(norm_out)
 
-    concat_broll_txt = work_dir / "concat_broll.txt"
-    concat_broll_txt.write_text(
-        "\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_paths),
-        encoding="utf-8",
-    )
     broll_base = work_dir / "broll_base.mp4"
+    xfade_cmd: List[str] = ["ffmpeg", "-y"]
+    for p in norm_paths:
+        xfade_cmd.extend(["-i", str(p)])
+    xf_lines: List[str] = [f"[{i}:v]settb=AVTB[s{i}]" for i in range(num_clips)]
+    prev_xf = "s0"
+    for i in range(1, num_clips):
+        offset = round(i * (per_clip_dur - xfade_dur), 3)
+        nxt = f"xf{i}"
+        xf_lines.append(
+            f"[{prev_xf}][s{i}]xfade=transition=fade:duration={xfade_dur}:offset={offset}[{nxt}]"
+        )
+        prev_xf = nxt
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_broll_txt), "-c", "copy", str(broll_base)],
+        xfade_cmd
+        + [
+            "-filter_complex", ";".join(xf_lines),
+            "-map", f"[{prev_xf}]",
+            "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+            str(broll_base),
+        ],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
+    broll_dur = max(audio_duration, num_clips * per_clip_dur - (num_clips - 1) * xfade_dur)
 
     # 2. Build PNG assets: Watermark + Hook (0-4s) + Dynamic Subtitles (4s+)
     watermark_png = _create_watermark_png(channel_code, channel_name, work_dir / "watermark.png")
@@ -553,7 +582,7 @@ def render_reel_mp4(
         inp_idx = 3 + idx
         next_label = f"v_{idx + 1}"
         filter_lines.append(
-            f"[{prev_label}][{inp_idx}:v]overlay=x=0:y=1270:enable='between(t,{start_t:.2f},{end_t:.2f})'[{next_label}]"
+            f"[{prev_label}][{inp_idx}:v]overlay=x=0:y=1180:enable='between(t,{start_t:.2f},{end_t:.2f})'[{next_label}]"
         )
         prev_label = next_label
 
@@ -606,10 +635,35 @@ def render_reel_mp4(
         stderr=subprocess.DEVNULL,
     )
 
-    total_dur = max(audio_duration + outro_dur, per_clip_dur * 3 + outro_dur)
+    total_dur = broll_dur + outro_dur
+    bgm_path = ASSETS_DIR / "music" / "editorial_bed.mp3"
     final_mp4 = work_dir / f"{job_id}_reel.mp4"
-    subprocess.run(
-        [
+
+    if bgm_path.exists():
+        fade_start = max(0.5, total_dur - 1.5)
+        fc_final = (
+            f"color=c=0xC85A32:s=1080x6:r=30:d={total_dur:.2f}[bar];"
+            f"[0:v][bar]overlay=x='-W+(t/{total_dur:.2f})*W':y=0[v];"
+            f"[1:a]apad=pad_dur={outro_dur}[vo];"
+            f"[2:a]atrim=0:{total_dur:.2f},volume=0.10,afade=t=in:st=0:d=0.6,"
+            f"afade=t=out:st={fade_start:.2f}:d=1.5[bgm];"
+            f"[vo][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
+        )
+        final_cmd = [
+            "ffmpeg", "-y",
+            "-i", str(joined_mp4),
+            "-i", str(audio_wav),
+            "-stream_loop", "-1", "-i", str(bgm_path),
+            "-filter_complex", fc_final,
+            "-map", "[v]",
+            "-map", "[aout]",
+            "-shortest",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k",
+            str(final_mp4),
+        ]
+    else:
+        final_cmd = [
             "ffmpeg", "-y",
             "-i", str(joined_mp4),
             "-i", str(audio_wav),
@@ -622,7 +676,10 @@ def render_reel_mp4(
             "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k",
             str(final_mp4),
-        ],
+        ]
+
+    subprocess.run(
+        final_cmd,
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
