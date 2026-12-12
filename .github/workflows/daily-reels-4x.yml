@@ -63,6 +63,11 @@ jobs:
           FB_PAGE_ID_CCI: ${{ secrets.FB_PAGE_ID_CCI }}
           FB_PAGE_ID_CCH: ${{ secrets.FB_PAGE_ID_CCH }}
           FB_PAGE_ID_SKL: ${{ secrets.FB_PAGE_ID_SKL }}
+          COMPOSIO_IG_ACCOUNT_CHD: ${{ secrets.COMPOSIO_IG_ACCOUNT_CHD }}
+          COMPOSIO_IG_ACCOUNT_DPA: ${{ secrets.COMPOSIO_IG_ACCOUNT_DPA }}
+          COMPOSIO_IG_ACCOUNT_CCI: ${{ secrets.COMPOSIO_IG_ACCOUNT_CCI }}
+          COMPOSIO_IG_ACCOUNT_CCH: ${{ secrets.COMPOSIO_IG_ACCOUNT_CCH }}
+          COMPOSIO_IG_ACCOUNT_SKL: ${{ secrets.COMPOSIO_IG_ACCOUNT_SKL }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           NEWS_FEED_JSON_URL: https://cozyhomedispatch.com/data/news.json
