@@ -446,5 +446,61 @@
     "comment_id": "122107397673570775_29378251065201950",
     "permalink_url": "/reel/2412634129483282/",
     "posted_at": "2026-12-12T01:23:53Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-4ab970bd",
+    "article_title": "Safety Alert: San Francisco Herb Company Recalls Yellow Dock Root",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 6,
+    "video_id": "2411208689624646",
+    "composite_post_id": "1482554574945279_122098202547581730",
+    "comment_id": "122098202547581730_1725665899218507",
+    "permalink_url": "/reel/2411208689624646/",
+    "posted_at": "2026-12-12T06:32:22Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-c156e88e",
+    "article_title": "What Benin’s Nature Success Teaches U.S. Pet Owners About Safety",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 6,
+    "video_id": "1502697581824847",
+    "composite_post_id": "1453603421175844_122101411965577241",
+    "comment_id": "122101411965577241_4580783068830011",
+    "permalink_url": "/reel/1502697581824847/",
+    "posted_at": "2026-12-12T06:34:40Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-4ab970bd",
+    "article_title": "Safety Alert: San Francisco Herb Company Recalls Yellow Dock Root",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 6,
+    "video_id": "3306565406207794",
+    "composite_post_id": "1474187715782270_122097669081582136",
+    "comment_id": "122097669081582136_1001534969278534",
+    "permalink_url": "/reel/3306565406207794/",
+    "posted_at": "2026-12-12T06:36:35Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-4ab970bd",
+    "article_title": "Safety Alert: San Francisco Herb Company Recalls Yellow Dock Root",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 6,
+    "video_id": "1177902394757172",
+    "composite_post_id": "1412863101919331_122107593219570775",
+    "comment_id": "122107593219570775_1474611524800487",
+    "permalink_url": "/reel/1177902394757172/",
+    "posted_at": "2026-12-12T06:38:22Z"
   }
 ]
