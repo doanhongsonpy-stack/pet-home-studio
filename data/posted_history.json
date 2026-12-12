@@ -390,5 +390,61 @@
     "comment_id": "122107198317570775_1185248714446759",
     "permalink_url": "/reel/29271609252461141/",
     "posted_at": "2026-12-11T19:26:35Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "rss-6bd0865c",
+    "article_title": "Hawai‘i Wildlife Art Contest: A Call for Conservation-Minded Pet Parents",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 1,
+    "video_id": "4254136404808841",
+    "composite_post_id": "1482554574945279_122098081125581730",
+    "comment_id": "122098081125581730_1472066994507783",
+    "permalink_url": "/reel/4254136404808841/",
+    "posted_at": "2026-12-12T01:18:21Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "rss-6bd0865c",
+    "article_title": "Hawai‘i Wildlife Art Contest: A Call for Conservation-Minded Pet Parents",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 1,
+    "video_id": "1161270466493554",
+    "composite_post_id": "1453603421175844_122101257219577241",
+    "comment_id": "122101257219577241_1867561694253851",
+    "permalink_url": "/reel/1161270466493554/",
+    "posted_at": "2026-12-12T01:20:21Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-c9a47f16",
+    "article_title": "Why Your Home Insurance Policy Is Now Dictating Your Smart Home Setup",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 1,
+    "video_id": "2005335744210609",
+    "composite_post_id": "1474187715782270_122097543297582136",
+    "comment_id": "122097543297582136_1678547113968175",
+    "permalink_url": "/reel/2005335744210609/",
+    "posted_at": "2026-12-12T01:22:06Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-c9a47f16",
+    "article_title": "Why Your Home Insurance Policy Is Now Dictating Your Smart Home Setup",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 1,
+    "video_id": "2412634129483282",
+    "composite_post_id": "1412863101919331_122107397673570775",
+    "comment_id": "122107397673570775_29378251065201950",
+    "permalink_url": "/reel/2412634129483282/",
+    "posted_at": "2026-12-12T01:23:53Z"
   }
 ]
