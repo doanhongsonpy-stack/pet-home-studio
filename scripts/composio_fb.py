@@ -372,6 +372,35 @@ class ComposioFacebookClient:
             },
         )
 
+    def get_video_source_url(
+        self, page_id: str, video_id: str, retries: int = 4, delay: int = 5
+    ) -> str:
+        """Fetch public MP4 source URL for a published Facebook video."""
+        vid = str(video_id).strip()
+        if not page_id or not vid:
+            return ""
+        page_token = self.get_page_access_token(page_id)
+        if not page_token:
+            return ""
+
+        attempts = max(1, int(retries))
+        for attempt in range(attempts):
+            try:
+                resp = requests.get(
+                    f"{FB_GRAPH_BASE}/{vid}",
+                    params={"fields": "source", "access_token": page_token},
+                    timeout=20,
+                )
+                if resp.ok:
+                    src = str(resp.json().get("source") or "").strip()
+                    if src:
+                        return src
+            except Exception as exc:
+                print(f"[composio_fb] get_video_source_url attempt {attempt + 1} failed: {exc}")
+            if attempt < attempts - 1 and delay > 0:
+                time.sleep(delay)
+        return ""
+
 
 def unlock_page_website_graph_api(
     page_id: str, page_access_token: str, website_url: str
