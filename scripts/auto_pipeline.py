@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -14,6 +16,7 @@ from composio_fb import (
     build_utm_article_url,
     format_composite_post_id,
 )
+from composio_ig import ComposioInstagramClient
 from config import (
     CHANNELS_JSON,
     NEWS_FEED_JSON_URL,
@@ -41,6 +44,19 @@ def _resolve_page_id(ch: Dict[str, Any]) -> str:
     if not pid and ch.get("code") == "chd":
         pid = os.environ.get("FB_PAGE_ID_PHD", "").strip()
     return pid
+
+
+def _resolve_ig_account(ch: Dict[str, Any]) -> str:
+    env_name = ch.get("ig_account_env", "")
+    return os.environ.get(env_name, "").strip() if env_name else ""
+
+
+def _build_ig_caption(post_caption: str) -> str:
+    clean = re.sub(r"https?://\S+", "", post_caption or "").strip()
+    clean = re.sub(r"[ \t]+\n", "\n", clean)
+    if "bio" not in clean.lower():
+        clean = f"{clean}\n\nFull guide in bio!" if clean else "Full guide in bio!"
+    return clean
 
 
 def _pick_candidate_article(
@@ -80,6 +96,7 @@ def run_reels_pipeline(max_channels_per_run: int | None = None) -> int:
 
     gemini = GeminiClient()
     fb = ComposioFacebookClient()
+    ig = ComposioInstagramClient(fb)
     if not gemini.has_keys():
         print("[auto_pipeline] Missing Gemini API keys; aborting.")
         return 0
@@ -170,6 +187,8 @@ Return strictly JSON:
             video_id = ""
             permalink_url = ""
             comment_id = ""
+            ig_media_id = ""
+            ig_permalink = ""
             if fb.is_configured() and page_id:
                 upload_res = fb.upload_reel(
                     page_id,
@@ -204,6 +223,25 @@ Return strictly JSON:
                         f"comment_id={comment_id or 'pending'}"
                     )
 
+                ig_account = _resolve_ig_account(ch)
+                if ig.is_configured() and ig_account and Path(reel_mp4).is_file():
+                    try:
+                        ig_caption = _build_ig_caption(script_data["post_caption"])
+                        ig_res = ig.publish_local_reel(
+                            ig_account,
+                            reel_mp4,
+                            ig_caption,
+                            share_to_feed=True,
+                        )
+                        ig_media_id = str(ig_res.get("id") or "")
+                        ig_permalink = str(ig_res.get("permalink") or "")
+                        print(
+                            f"[auto_pipeline] Cross-posted IG {code} (@{ig_res.get('username') or ig_account}): "
+                            f"id={ig_media_id} permalink={ig_permalink}"
+                        )
+                    except Exception as ig_exc:
+                        print(f"[auto_pipeline] IG cross-post warning for {code}: {ig_exc}")
+
             now_dt = datetime.now(timezone.utc)
             history.append(
                 {
@@ -218,6 +256,8 @@ Return strictly JSON:
                     "composite_post_id": format_composite_post_id(page_id, post_id) if post_id else "",
                     "comment_id": comment_id,
                     "permalink_url": permalink_url,
+                    "ig_media_id": ig_media_id,
+                    "ig_permalink": ig_permalink,
                     "posted_at": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 }
             )
