@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-12T10:05:50Z",
+  "generated_at": "2026-12-12T18:06:00Z",
   "summary": {
-    "total_reels_posted": 40,
+    "total_reels_posted": 44,
     "total_photo_posts": 0,
     "total_pins_posted": 0,
-    "total_bluesky_posted": 5,
+    "total_bluesky_posted": 6,
     "total_replies_sent": 0
   },
   "channels": [
@@ -13,7 +13,7 @@
       "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 11,
+      "posts_count": 12,
       "preferred_layout": "split_headline"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
-      "posts_count": 10,
+      "posts_count": 11,
       "preferred_layout": "alert_banner"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Clean & Cozy Hacks",
       "mode": "reel",
       "voice": "bm_george",
-      "posts_count": 10,
+      "posts_count": 11,
       "preferred_layout": "checklist_overlay"
     },
     {
@@ -45,7 +45,7 @@
       "name": "Smart Kitchen & Living",
       "mode": "reel",
       "voice": "bm_lewis",
-      "posts_count": 9,
+      "posts_count": 10,
       "preferred_layout": "split_headline"
     },
     {
@@ -78,8 +78,8 @@
     "status": "ok",
     "site": "son",
     "live_url": "https://son.goatcounter.com/",
-    "visits_7d": 93,
-    "pageviews_7d": 93,
+    "visits_7d": 99,
+    "pageviews_7d": 99,
     "daily": [
       {
         "date": "2026-11-13",
@@ -228,8 +228,8 @@
       },
       {
         "date": "2026-12-12",
-        "visits": 29,
-        "views": 29
+        "visits": 35,
+        "views": 35
       },
       {
         "date": "2026-12-13",
@@ -246,12 +246,12 @@
       {
         "country": "Vietnam",
         "code": "VN",
-        "count": 48
+        "count": 52
       },
       {
         "country": "United States",
         "code": "US",
-        "count": 27
+        "count": 29
       },
       {
         "country": "Ireland",
@@ -307,7 +307,7 @@
     "devices": [
       {
         "device": "Desktop",
-        "count": 62
+        "count": 68
       },
       {
         "device": "Mobile",
@@ -325,7 +325,7 @@
       },
       {
         "name": "www.facebook.com",
-        "count": 12
+        "count": 13
       },
       {
         "name": "fb_reel_chd",
@@ -337,7 +337,7 @@
       },
       {
         "name": "fb_reel_cch",
-        "count": 3
+        "count": 4
       },
       {
         "name": "fb_reel_skl",
@@ -348,7 +348,12 @@
       {
         "path": "/",
         "title": "Cozy Home Dispatch — U.S. Pet Care, Home Living & Breaking Briefings",
-        "views": 30
+        "views": 31
+      },
+      {
+        "path": "/articles/nurturing-the-bond-between-rescue-kittens-and-infants-safely-c7e5e5.html",
+        "title": "Nurturing the Bond Between Rescue Kittens and Infants Safely | Cozy Home Dispatch",
+        "views": 4
       },
       {
         "path": "/kitchen.html",
@@ -376,11 +381,6 @@
         "views": 3
       },
       {
-        "path": "/articles/nurturing-the-bond-between-rescue-kittens-and-infants-safely-c7e5e5.html",
-        "title": "Nurturing the Bond Between Rescue Kittens and Infants Safely | Cozy Home Dispatch",
-        "views": 3
-      },
-      {
         "path": "/pet-alerts.html",
         "title": "Pet Alerts | Cozy Home Dispatch",
         "views": 3
@@ -394,6 +394,11 @@
         "path": "/articles/a-rescue-dog-s-driveway-vigil-understanding-canine-grief-and-routine-5005bb.html",
         "title": "A Rescue Dog’s Driveway Vigil: Understanding Canine Grief and Routine | Cozy Home Dispatch",
         "views": 3
+      },
+      {
+        "path": "/articles/beyond-the-blue-wall-why-data-center-design-matters-for-your-neighborhoo-36e8d0.html",
+        "title": "Beyond the Blue Wall: Why Data Center Design Matters for Your Neighborhood | Cozy Home Dispatch",
+        "views": 2
       },
       {
         "path": "/articles/is-the-bilt-rewards-credit-card-a-smart-addition-to-your-household-budge-044cda.html",
@@ -438,11 +443,6 @@
       {
         "path": "/articles/what-your-vet-wishes-you-knew-lessons-from-the-exam-room-097d9f.html",
         "title": "What Your Vet Wishes You Knew: Lessons from the Exam Room | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/why-your-dog-treats-vegetables-like-playmates-lessons-from-spud-the-resc-a7df46.html",
-        "title": "Why Your Dog Treats Vegetables Like Playmates: Lessons from Spud the Rescue | Cozy Home Dispatch",
         "views": 2
       }
     ]
@@ -627,11 +627,46 @@
     },
     {
       "date": "2026-12-12",
-      "fb_posts": 12,
-      "social_posts": 1
+      "fb_posts": 16,
+      "social_posts": 2
     }
   ],
   "recent_activity": [
+    {
+      "platform": "bluesky",
+      "channel": "bluesky",
+      "title": "rss-eb62cb0e",
+      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n4idfircgx2g",
+      "posted_at": "2026-12-12T16:31:24Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "skl",
+      "title": "rss-d6d4d0dc",
+      "url": "https://www.facebook.com/1412863101919331_122107885077570775",
+      "posted_at": "2026-12-12T13:27:03Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "rss-d6d4d0dc",
+      "url": "https://www.facebook.com/1474187715782270_122097880011582136",
+      "posted_at": "2026-12-12T13:24:23Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "evergreen-2026-12-12-seo-winter-001",
+      "url": "https://www.facebook.com/1453603421175844_122101642959577241",
+      "posted_at": "2026-12-12T13:21:23Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "evergreen-2026-12-12-seo-winter-001",
+      "url": "https://www.facebook.com/1482554574945279_122098430301581730",
+      "posted_at": "2026-12-12T13:18:49Z"
+    },
     {
       "platform": "facebook",
       "channel": "skl",
@@ -771,41 +806,6 @@
       "title": "rss-7ff464e9",
       "url": "https://www.facebook.com/1474187715782270_122097216093582136",
       "posted_at": "2026-12-11T13:20:01Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "dpa",
-      "title": "rss-578348df",
-      "url": "https://www.facebook.com/1453603421175844_122100848241577241",
-      "posted_at": "2026-12-11T13:18:50Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "chd",
-      "title": "rss-578348df",
-      "url": "https://www.facebook.com/1482554574945279_122097724761581730",
-      "posted_at": "2026-12-11T13:17:34Z"
-    },
-    {
-      "platform": "bluesky",
-      "channel": "bluesky",
-      "title": "rss-8572c3a3",
-      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n4fccmezhg27",
-      "posted_at": "2026-12-11T11:33:54Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-a4fbe0f8",
-      "url": "https://www.facebook.com/1412863101919331_122106823191570775",
-      "posted_at": "2026-12-11T10:58:19Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "cch",
-      "title": "rss-a4fbe0f8",
-      "url": "https://www.facebook.com/1474187715782270_122097145521582136",
-      "posted_at": "2026-12-11T10:57:00Z"
     }
   ],
   "visual_qa": {
