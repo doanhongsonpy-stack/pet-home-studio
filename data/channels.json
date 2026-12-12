@@ -10,6 +10,7 @@
       "categories": ["pet", "home"],
       "niche": "General US family pet care & home dispatch",
       "page_id_env": "FB_PAGE_ID_CHD",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_CHD",
       "utm_source": "fb_reel_chd",
       "enabled": true
     },
@@ -21,6 +22,7 @@
       "categories": ["pet"],
       "niche": "Dog safety, FDA recalls, training & canine gear",
       "page_id_env": "FB_PAGE_ID_DPA",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_DPA",
       "utm_source": "fb_reel_dpa",
       "enabled": true
     },
@@ -32,6 +34,7 @@
       "categories": ["pet"],
       "niche": "Indoor cat behavior, hydration, litter & feline supplies",
       "page_id_env": "FB_PAGE_ID_CCI",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_CCI",
       "utm_source": "fb_reel_cci",
       "enabled": false
     },
@@ -43,6 +46,7 @@
       "categories": ["home"],
       "niche": "Home cleaning, pet hair removal & odor-free rooms",
       "page_id_env": "FB_PAGE_ID_CCH",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_CCH",
       "utm_source": "fb_reel_cch",
       "enabled": true
     },
@@ -54,6 +58,7 @@
       "categories": ["home"],
       "niche": "Smart kitchen appliances, pantry & household organization",
       "page_id_env": "FB_PAGE_ID_SKL",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_SKL",
       "utm_source": "fb_reel_skl",
       "enabled": true
     },
@@ -66,6 +71,7 @@
       "niche": "Independent Photo Post channel with 7-day clean warmup",
       "page_id_env": "FB_PAGE_ID_EHD",
       "page_token_env": "FB_PAGE_TOKEN_EHD",
+      "ig_account_env": "COMPOSIO_IG_ACCOUNT_EHD",
       "utm_source": "fb_photo_ehd",
       "warmup_days": 7,
       "enabled": false
