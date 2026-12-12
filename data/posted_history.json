@@ -558,5 +558,61 @@
     "comment_id": "122107624119570775_30475626018705068",
     "permalink_url": "/reel/1188062207007531/",
     "posted_at": "2026-12-12T07:25:51Z"
+  },
+  {
+    "channel": "chd",
+    "mode": "reel",
+    "article_id": "evergreen-2026-12-12-seo-winter-001",
+    "article_title": "Winter Sidewalk Salt and Holiday Food Safety Checklist for U.S. Pets",
+    "layout": "split_headline",
+    "hook_style": "question",
+    "posted_hour_utc": 13,
+    "video_id": "1191843056683690",
+    "composite_post_id": "1482554574945279_122098430301581730",
+    "comment_id": "122098430301581730_4509670232607546",
+    "permalink_url": "/reel/1191843056683690/",
+    "posted_at": "2026-12-12T13:18:49Z"
+  },
+  {
+    "channel": "dpa",
+    "mode": "reel",
+    "article_id": "evergreen-2026-12-12-seo-winter-001",
+    "article_title": "Winter Sidewalk Salt and Holiday Food Safety Checklist for U.S. Pets",
+    "layout": "alert_banner",
+    "hook_style": "urgent_tip",
+    "posted_hour_utc": 13,
+    "video_id": "30105940635678180",
+    "composite_post_id": "1453603421175844_122101642959577241",
+    "comment_id": "122101642959577241_1790622138691816",
+    "permalink_url": "/reel/30105940635678180/",
+    "posted_at": "2026-12-12T13:21:23Z"
+  },
+  {
+    "channel": "cch",
+    "mode": "reel",
+    "article_id": "rss-d6d4d0dc",
+    "article_title": "Beyond the Blue Wall: Why Data Center Design Matters for Your Neighborhood",
+    "layout": "checklist_overlay",
+    "hook_style": "number_list",
+    "posted_hour_utc": 13,
+    "video_id": "1832342468068508",
+    "composite_post_id": "1474187715782270_122097880011582136",
+    "comment_id": "122097880011582136_3015277135521820",
+    "permalink_url": "/reel/1832342468068508/",
+    "posted_at": "2026-12-12T13:24:23Z"
+  },
+  {
+    "channel": "skl",
+    "mode": "reel",
+    "article_id": "rss-d6d4d0dc",
+    "article_title": "Beyond the Blue Wall: Why Data Center Design Matters for Your Neighborhood",
+    "layout": "split_headline",
+    "hook_style": "myth_buster",
+    "posted_hour_utc": 13,
+    "video_id": "1802034058208087",
+    "composite_post_id": "1412863101919331_122107885077570775",
+    "comment_id": "122107885077570775_1695725605285973",
+    "permalink_url": "/reel/1802034058208087/",
+    "posted_at": "2026-12-12T13:27:03Z"
   }
 ]
