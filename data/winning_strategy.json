@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-11T21:59:25Z",
+  "updated_at": "2026-12-13T19:57:17Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        6,
-        7,
-        13
+        13,
+        19,
+        5
       ],
       "winning_topics": [
-        "Rare Earth Mining and Red Panda Habitats",
-        "Holiday Wildlife and Pet Safety",
-        "Rescue Kittens and Infant Bonding"
+        "Protecting Local Habitats",
+        "Harnessing the Sun",
+        "The Art of Household Resilience"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,12 +21,12 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        7,
-        10
+        13,
+        19
       ],
       "winning_topics": [
-        "Finding the Hidden Heart in Shelter Dogs: A Lesson from a Patient Pit Bull",
-        "Winter De-Icer & Holiday Food Alert: Protecting U.S. Dogs and Cats in December"
+        "Protecting Local Habitats: The Endangered Species Act Under Pressure",
+        "Hawaiʻi Wildlife Art Contest Highlights Axis Deer and Blue Pheasant"
       ],
       "avg_retention_pct": 0.0
     },
@@ -50,10 +50,12 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
-        7
+        19
       ],
       "winning_topics": [
-        "Managing Rising Household Costs: Smart Kitchen Strategies for Memphis Residents"
+        "Solar Energy",
+        "Freshwater Recovery",
+        "Household Resilience"
       ],
       "avg_retention_pct": 0.0
     },
@@ -61,10 +63,12 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        1
+        1,
+        5
       ],
       "winning_topics": [
-        "Amazon Super Saturday Sales: Smart Kitchen Upgrades for the Holidays"
+        "Freshwater Recovery Trends",
+        "The Art of Household Resilience"
       ],
       "avg_retention_pct": 0.0
     },
@@ -84,12 +88,11 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-11T21:59:25Z",
+    "updated_at": "2026-12-13T19:57:17Z",
     "winning_angles": [
-      "Practical pet-parenting solutions for household transitions",
-      "Emotional advocacy for shelter animals and breed awareness",
-      "Responsible exotic pet ownership and environmental safety",
-      "Grief and behavioral psychology for rescue animals"
+      "Urgent safety alerts and product recalls",
+      "Practical backyard and environment security",
+      "Actionable pet health and safety advice"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -100,7 +103,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [subject] [action/problem]?",
-    "avg_score": 0.0
+    "hook_template": "Quick U.S. check: is your [specific home/pet area] [potential risk or concern]? [Actionable advice/solution] to keep your pets safe.",
+    "avg_score": 0.5
   }
 }
