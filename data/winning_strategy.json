@@ -1,19 +1,21 @@
 {
-  "updated_at": "2026-12-13T19:57:17Z",
+  "updated_at": "2026-12-16T01:12:07Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        13,
+        10,
         19,
-        5
+        7,
+        1
       ],
       "winning_topics": [
-        "Protecting Local Habitats",
-        "Harnessing the Sun",
-        "The Art of Household Resilience"
+        "Wildlife Monitoring & Pet Safety",
+        "Moody Kitchen Design",
+        "Land Reclamation & Industry Accountability",
+        "Supply Chain & Kitchen Magnets"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,12 +23,12 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        13,
-        19
+        19,
+        10
       ],
       "winning_topics": [
-        "Protecting Local Habitats: The Endangered Species Act Under Pressure",
-        "Hawaiʻi Wildlife Art Contest Highlights Axis Deer and Blue Pheasant"
+        "Beyond the Breed: Understanding the Five Core Dog Personality Types",
+        "Wildlife Monitoring Lessons: What Mexico’s Jaguar Trackers Teach Us About Pet Safety"
       ],
       "avg_retention_pct": 0.0
     },
@@ -53,9 +55,8 @@
         19
       ],
       "winning_topics": [
-        "Solar Energy",
-        "Freshwater Recovery",
-        "Household Resilience"
+        "Winter Living Room Reset",
+        "Moody Deep Blue Kitchen Design"
       ],
       "avg_retention_pct": 0.0
     },
@@ -63,12 +64,10 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        1,
-        5
+        10
       ],
       "winning_topics": [
-        "Freshwater Recovery Trends",
-        "The Art of Household Resilience"
+        "Protecting Your Home Water Quality Amid Shifts in Great Lakes Research"
       ],
       "avg_retention_pct": 0.0
     },
@@ -88,11 +87,11 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-13T19:57:17Z",
+    "updated_at": "2026-12-16T01:12:07Z",
     "winning_angles": [
-      "Urgent safety alerts and product recalls",
-      "Practical backyard and environment security",
-      "Actionable pet health and safety advice"
+      "Urgent safety alerts regarding specific product recalls",
+      "Actionable, immediate home environment improvements",
+      "Direct, high-utility advice for pet owners"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -103,7 +102,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [specific home/pet area] [potential risk or concern]? [Actionable advice/solution] to keep your pets safe.",
-    "avg_score": 0.5
+    "hook_template": "Quick U.S. check: is your [specific home/pet area] [potential risk/problem]? [Actionable advice] to keep your pets safe.",
+    "avg_score": 0.33
   }
 }
