@@ -1,21 +1,19 @@
 {
-  "updated_at": "2026-12-16T01:12:07Z",
+  "updated_at": "2026-12-17T11:42:18Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        10,
         19,
         7,
         1
       ],
       "winning_topics": [
-        "Wildlife Monitoring & Pet Safety",
-        "Moody Kitchen Design",
-        "Land Reclamation & Industry Accountability",
-        "Supply Chain & Kitchen Magnets"
+        "Wildlife and Pet Safety",
+        "Hotel-Inspired Bathroom Upgrades",
+        "Memory Foam Mattress Maintenance"
       ],
       "avg_retention_pct": 0.0
     },
@@ -23,12 +21,12 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        19,
-        10
+        13,
+        1
       ],
       "winning_topics": [
-        "Beyond the Breed: Understanding the Five Core Dog Personality Types",
-        "Wildlife Monitoring Lessons: What Mexico’s Jaguar Trackers Teach Us About Pet Safety"
+        "Marine Life Risks",
+        "Emergency Response for Injured Animals"
       ],
       "avg_retention_pct": 0.0
     },
@@ -52,11 +50,13 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
+        13,
+        7,
         19
       ],
       "winning_topics": [
-        "Winter Living Room Reset",
-        "Moody Deep Blue Kitchen Design"
+        "Sustainable Heritage & Pet-Safe Materials",
+        "Mess-Free Baking for Pet Parents"
       ],
       "avg_retention_pct": 0.0
     },
@@ -64,10 +64,12 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        10
+        19,
+        1
       ],
       "winning_topics": [
-        "Protecting Your Home Water Quality Amid Shifts in Great Lakes Research"
+        "Rewilding Your Own Backyard",
+        "Personal Blenders Sale"
       ],
       "avg_retention_pct": 0.0
     },
@@ -87,11 +89,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-16T01:12:07Z",
+    "updated_at": "2026-12-17T11:42:18Z",
     "winning_angles": [
-      "Urgent safety alerts regarding specific product recalls",
-      "Actionable, immediate home environment improvements",
-      "Direct, high-utility advice for pet owners"
+      "Urgent product recalls and safety alerts",
+      "Verification of legitimacy for charities and donations",
+      "Backyard safety and predator prevention",
+      "Practical home safety hacks for specific pet breeds"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -102,7 +105,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [specific home/pet area] [potential risk/problem]? [Actionable advice] to keep your pets safe.",
-    "avg_score": 0.33
+    "hook_template": "Quick U.S. check: is your [specific household area/item] [negative outcome/danger]?",
+    "avg_score": 0.29
   }
 }
