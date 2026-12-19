@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:42:18Z",
+  "updated_at": "2026-12-19T10:47:29Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
@@ -7,13 +7,15 @@
       "hook_style": "question",
       "best_hours_utc": [
         19,
-        7,
-        1
+        18,
+        1,
+        6
       ],
       "winning_topics": [
-        "Wildlife and Pet Safety",
-        "Hotel-Inspired Bathroom Upgrades",
-        "Memory Foam Mattress Maintenance"
+        "Senior Dog Care",
+        "Home Cooking/Baking",
+        "Pet Safety",
+        "Home Organization"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,12 +23,15 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        13,
-        1
+        6,
+        1,
+        18,
+        13
       ],
       "winning_topics": [
-        "Marine Life Risks",
-        "Emergency Response for Injured Animals"
+        "Pet Safety and Conservation",
+        "Emergency Preparedness",
+        "Environmental Health Risks"
       ],
       "avg_retention_pct": 0.0
     },
@@ -50,13 +55,15 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
+        19,
         13,
-        7,
-        19
+        1,
+        6
       ],
       "winning_topics": [
-        "Sustainable Heritage & Pet-Safe Materials",
-        "Mess-Free Baking for Pet Parents"
+        "Eco-Conscious Household",
+        "Energy Efficiency",
+        "Pet-Safe Home"
       ],
       "avg_retention_pct": 0.0
     },
@@ -64,12 +71,14 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
+        1,
         19,
-        1
+        13
       ],
       "winning_topics": [
-        "Rewilding Your Own Backyard",
-        "Personal Blenders Sale"
+        "Chaos Method for Pet Households",
+        "Eco-Conscious Habitat Support",
+        "Data Center Energy Efficiency"
       ],
       "avg_retention_pct": 0.0
     },
@@ -89,12 +98,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-17T11:42:18Z",
+    "updated_at": "2026-12-19T10:47:29Z",
     "winning_angles": [
-      "Urgent product recalls and safety alerts",
-      "Verification of legitimacy for charities and donations",
-      "Backyard safety and predator prevention",
-      "Practical home safety hacks for specific pet breeds"
+      "Urgent safety recalls and product warnings",
+      "Environmental and wildlife threats to pets",
+      "Financial protection and charity verification",
+      "Backyard and outdoor space security"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -105,7 +114,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [specific household area/item] [negative outcome/danger]?",
-    "avg_score": 0.29
+    "hook_template": "Quick U.S. check: is your [specific location/item] [action/risk]?",
+    "avg_score": 0.24
   }
 }
