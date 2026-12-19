@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-19T02:06:00Z",
+  "generated_at": "2026-12-19T10:05:56Z",
   "summary": {
-    "total_reels_posted": 176,
+    "total_reels_posted": 184,
     "total_photo_posts": 0,
     "total_pins_posted": 0,
-    "total_bluesky_posted": 24,
+    "total_bluesky_posted": 25,
     "total_replies_sent": 0
   },
   "channels": [
@@ -13,7 +13,7 @@
       "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 45,
+      "posts_count": 47,
       "preferred_layout": "split_headline"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
-      "posts_count": 44,
+      "posts_count": 46,
       "preferred_layout": "alert_banner"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Clean & Cozy Hacks",
       "mode": "reel",
       "voice": "bm_george",
-      "posts_count": 44,
+      "posts_count": 46,
       "preferred_layout": "checklist_overlay"
     },
     {
@@ -45,7 +45,7 @@
       "name": "Smart Kitchen & Living",
       "mode": "reel",
       "voice": "bm_lewis",
-      "posts_count": 43,
+      "posts_count": 45,
       "preferred_layout": "split_headline"
     },
     {
@@ -78,8 +78,8 @@
     "status": "ok",
     "site": "son",
     "live_url": "https://son.goatcounter.com/",
-    "visits_7d": 0,
-    "pageviews_7d": 0,
+    "visits_7d": 141,
+    "pageviews_7d": 141,
     "daily": [
       {
         "date": "2026-11-20",
@@ -198,8 +198,8 @@
       },
       {
         "date": "2026-12-13",
-        "visits": 24,
-        "views": 24
+        "visits": 18,
+        "views": 18
       },
       {
         "date": "2026-12-14",
@@ -228,8 +228,8 @@
       },
       {
         "date": "2026-12-19",
-        "visits": 8,
-        "views": 8
+        "visits": 14,
+        "views": 14
       },
       {
         "date": "2026-12-20",
@@ -246,17 +246,17 @@
       {
         "country": "United States",
         "code": "US",
-        "count": 80
+        "count": 86
       },
       {
         "country": "Sweden",
         "code": "SE",
-        "count": 21
+        "count": 22
       },
       {
         "country": "Ireland",
         "code": "IE",
-        "count": 16
+        "count": 17
       },
       {
         "country": "Vietnam",
@@ -302,11 +302,11 @@
     "devices": [
       {
         "device": "Desktop",
-        "count": 107
+        "count": 113
       },
       {
         "device": "Mobile",
-        "count": 16
+        "count": 18
       },
       {
         "device": "Tablet",
@@ -316,7 +316,7 @@
     "referrers": [
       {
         "name": "www.facebook.com",
-        "count": 42
+        "count": 45
       },
       {
         "name": "(direct)",
@@ -324,15 +324,15 @@
       },
       {
         "name": "fb_reel_chd",
-        "count": 22
+        "count": 24
       },
       {
         "name": "fb_reel_dpa",
-        "count": 14
+        "count": 16
       },
       {
         "name": "fb_reel_cch",
-        "count": 11
+        "count": 12
       },
       {
         "name": "Google",
@@ -368,6 +368,21 @@
         "path": "/articles/wildlife-social-disruptions-why-elephant-habitat-loss-matters-to-global-6dba3a.html",
         "title": "Wildlife Social Disruptions: Why Elephant Habitat Loss Matters to Global Pet Safety | Cozy Home Dispatch",
         "views": 3
+      },
+      {
+        "path": "/articles/why-local-veterinary-infrastructure-matters-for-your-dog-s-long-term-hea-a79ca4.html",
+        "title": "Why Local Veterinary Infrastructure Matters for Your Dog’s Long-Term Health | Cozy Home Dispatch",
+        "views": 2
+      },
+      {
+        "path": "/articles/protecting-backyard-biodiversity-why-pet-parents-are-conservationists-001c39.html",
+        "title": "Protecting Backyard Biodiversity: Why Pet Parents Are Conservationists | Cozy Home Dispatch",
+        "views": 2
+      },
+      {
+        "path": "/articles/why-the-chaos-method-is-the-best-way-to-reset-a-busy-pet-friendly-home-78aa21.html",
+        "title": "Why the Chaos Method Is the Best Way to Reset a Busy Pet-Friendly Home | Cozy Home Dispatch",
+        "views": 2
       },
       {
         "path": "/articles/fire-safety-lessons-for-pet-owners-insights-from-recent-rescue-crisis-b5619d.html",
@@ -427,21 +442,6 @@
       {
         "path": "/articles/baking-jennifer-garner-s-cloud-cookies-a-mess-free-guide-for-pet-parents-ca0217.html",
         "title": "Baking Jennifer Garner’s Cloud Cookies: A Mess-Free Guide for Pet Parents | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/the-smart-guide-to-selecting-and-maintaining-your-next-memory-foam-mattr-aa14e0.html",
-        "title": "The Smart Guide to Selecting and Maintaining Your Next Memory Foam Mattress | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/sustainable-holiday-systems-a-guide-to-low-waste-festive-hosting-a9c74e.html",
-        "title": "Sustainable Holiday Systems: A Guide to Low-Waste Festive Hosting | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/wildlife-without-borders-protecting-your-pets-during-seasonal-migrations-bfbd2e.html",
-        "title": "Wildlife Without Borders: Protecting Your Pets During Seasonal Migrations | Cozy Home Dispatch",
         "views": 2
       }
     ]
@@ -631,11 +631,74 @@
     },
     {
       "date": "2026-12-19",
-      "fb_posts": 4,
-      "social_posts": 0
+      "fb_posts": 12,
+      "social_posts": 1
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "skl",
+      "title": "rss-7ab28192",
+      "url": "https://www.facebook.com/1412863101919331_122111579865570775",
+      "posted_at": "2026-12-19T07:26:03Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "rss-7ab28192",
+      "url": "https://www.facebook.com/1474187715782270_122104413273582136",
+      "posted_at": "2026-12-19T07:23:55Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "rss-f88c66ea",
+      "url": "https://www.facebook.com/1453603421175844_122107488285577241",
+      "posted_at": "2026-12-19T07:21:37Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "rss-7ab28192",
+      "url": "https://www.facebook.com/1482554574945279_122105006715581730",
+      "posted_at": "2026-12-19T07:19:13Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "skl",
+      "title": "rss-9b45491a",
+      "url": "https://www.facebook.com/1412863101919331_122111560047570775",
+      "posted_at": "2026-12-19T06:14:01Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "rss-9b45491a",
+      "url": "https://www.facebook.com/1474187715782270_122104375755582136",
+      "posted_at": "2026-12-19T06:12:03Z"
+    },
+    {
+      "platform": "bluesky",
+      "channel": "bluesky",
+      "title": "rss-749972b7",
+      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n4ytwihcvy2b",
+      "posted_at": "2026-12-19T06:09:49Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "rss-749972b7",
+      "url": "https://www.facebook.com/1453603421175844_122107470501577241",
+      "posted_at": "2026-12-19T06:09:48Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "rss-8a8a546c",
+      "url": "https://www.facebook.com/1482554574945279_122104963815581730",
+      "posted_at": "2026-12-19T06:07:46Z"
+    },
     {
       "platform": "facebook",
       "channel": "skl",
@@ -747,69 +810,6 @@
       "title": "rss-2b6707d6",
       "url": "https://www.facebook.com/1412863101919331_122111270781570775",
       "posted_at": "2026-12-18T13:26:24Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "cch",
-      "title": "rss-2b6707d6",
-      "url": "https://www.facebook.com/1474187715782270_122103702891582136",
-      "posted_at": "2026-12-18T13:24:00Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "dpa",
-      "title": "rss-be8a8356",
-      "url": "https://www.facebook.com/1453603421175844_122107232931577241",
-      "posted_at": "2026-12-18T13:21:38Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "chd",
-      "title": "rss-be8a8356",
-      "url": "https://www.facebook.com/1482554574945279_122104219947581730",
-      "posted_at": "2026-12-18T13:19:02Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-cffbf96a",
-      "url": "https://www.facebook.com/1412863101919331_122111136903570775",
-      "posted_at": "2026-12-18T07:23:40Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "cch",
-      "title": "rss-cffbf96a",
-      "url": "https://www.facebook.com/1474187715782270_122103428247582136",
-      "posted_at": "2026-12-18T07:21:46Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "dpa",
-      "title": "rss-9542b917",
-      "url": "https://www.facebook.com/1453603421175844_122107115229577241",
-      "posted_at": "2026-12-18T07:19:54Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "chd",
-      "title": "rss-cffbf96a",
-      "url": "https://www.facebook.com/1482554574945279_122103982485581730",
-      "posted_at": "2026-12-18T07:18:14Z"
-    },
-    {
-      "platform": "bluesky",
-      "channel": "bluesky",
-      "title": "rss-9542b917",
-      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n4weogjhfi2b",
-      "posted_at": "2026-12-18T06:31:33Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-34183ac9",
-      "url": "https://www.facebook.com/1412863101919331_122111054643570775",
-      "posted_at": "2026-12-18T01:25:13Z"
     }
   ],
   "visual_qa": {
