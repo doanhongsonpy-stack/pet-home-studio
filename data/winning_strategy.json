@@ -1,21 +1,19 @@
 {
-  "updated_at": "2026-12-19T10:47:29Z",
+  "updated_at": "2026-12-21T12:59:20Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        19,
-        18,
         1,
-        6
+        19,
+        0
       ],
       "winning_topics": [
-        "Senior Dog Care",
-        "Home Cooking/Baking",
-        "Pet Safety",
-        "Home Organization"
+        "Kitchen Cabinet Renovation",
+        "Rural Energy Shifts",
+        "Interior Design Trends"
       ],
       "avg_retention_pct": 0.0
     },
@@ -23,15 +21,15 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        6,
-        1,
-        18,
-        13
+        13,
+        0,
+        19,
+        7
       ],
       "winning_topics": [
-        "Pet Safety and Conservation",
-        "Emergency Preparedness",
-        "Environmental Health Risks"
+        "Pet Safety and Disaster Readiness",
+        "Rescue Pet Adoption Guides",
+        "Local Safety and Sustainability"
       ],
       "avg_retention_pct": 0.0
     },
@@ -55,15 +53,14 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
-        19,
-        13,
-        1,
-        6
+        17,
+        7,
+        13
       ],
       "winning_topics": [
-        "Eco-Conscious Household",
-        "Energy Efficiency",
-        "Pet-Safe Home"
+        "Smart Pantry Management",
+        "Winter Emergency Preparedness",
+        "Gift Card Strategies"
       ],
       "avg_retention_pct": 0.0
     },
@@ -71,16 +68,14 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        1,
         19,
         13
       ],
       "winning_topics": [
-        "Chaos Method for Pet Households",
-        "Eco-Conscious Habitat Support",
-        "Data Center Energy Efficiency"
+        "Rural Renewal & Local Energy",
+        "Winter Emergency Preparedness"
       ],
-      "avg_retention_pct": 0.0
+      "avg_retention_pct": 2.17
     },
     "ehd": {
       "caption_style": "practical_checklist",
@@ -98,12 +93,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-19T10:47:29Z",
+    "updated_at": "2026-12-21T12:59:20Z",
     "winning_angles": [
-      "Urgent safety recalls and product warnings",
-      "Environmental and wildlife threats to pets",
-      "Financial protection and charity verification",
-      "Backyard and outdoor space security"
+      "Urgent product recalls and safety alerts (e.g., medicine vials)",
+      "Legal and policy shifts affecting property and pet ownership",
+      "Debunking marketing myths in pet nutrition (e.g., raw diet risks)",
+      "Protecting pets from external environmental threats like invasive species"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -114,7 +109,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [specific location/item] [action/risk]?",
+    "hook_template": "Quick U.S. check: is your [Subject] [Action/Risk]?",
     "avg_score": 0.24
   }
 }
