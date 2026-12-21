@@ -1,29 +1,29 @@
 {
-  "checked_at": "2026-12-21T10:51:03Z",
+  "checked_at": "2026-12-21T12:51:03Z",
   "overall_status": "healthy",
   "endpoints": [
     {
       "url": "https://cozyhomedispatch.com/",
       "status_code": 200,
-      "latency_ms": 98,
+      "latency_ms": 118,
       "ok": true
     },
     {
       "url": "https://cozyhomedispatch.com/pet.html",
       "status_code": 200,
-      "latency_ms": 59,
+      "latency_ms": 443,
       "ok": true
     },
     {
       "url": "https://cozyhomedispatch.com/home.html",
       "status_code": 200,
-      "latency_ms": 105,
+      "latency_ms": 155,
       "ok": true
     },
     {
       "url": "https://cozyhomedispatch.com/sitemap.xml",
       "status_code": 200,
-      "latency_ms": 82,
+      "latency_ms": 73,
       "ok": true
     },
     {
@@ -35,13 +35,13 @@
     {
       "url": "https://cozyhomedispatch.com/feed.xml",
       "status_code": 200,
-      "latency_ms": 101,
+      "latency_ms": 80,
       "ok": true
     },
     {
       "url": "https://cozyhomedispatch.com/data/news.json",
       "status_code": 200,
-      "latency_ms": 37,
+      "latency_ms": 120,
       "ok": true
     }
   ],
