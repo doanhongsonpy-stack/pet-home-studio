@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T12:59:20Z",
+  "updated_at": "2026-12-23T12:20:34Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
@@ -7,13 +7,14 @@
       "hook_style": "question",
       "best_hours_utc": [
         1,
-        19,
-        0
+        7,
+        13,
+        19
       ],
       "winning_topics": [
-        "Kitchen Cabinet Renovation",
-        "Rural Energy Shifts",
-        "Interior Design Trends"
+        "The $2 Steam Cleaning Method for a Spotless Oven Without Harsh Fumes",
+        "The Practical Guide to Crafting All-Natural Soap at Home",
+        "Smart Home Sanity: Maintaining a Clean Pet Household Amid Tech Shifts"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,15 +22,14 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        13,
-        0,
         19,
-        7
+        7,
+        1
       ],
       "winning_topics": [
-        "Pet Safety and Disaster Readiness",
-        "Rescue Pet Adoption Guides",
-        "Local Safety and Sustainability"
+        "Navigating Pet Care During Family Loss",
+        "New Frog Species Discovered",
+        "Protecting Pets During Global Smoke Events"
       ],
       "avg_retention_pct": 0.0
     },
@@ -53,14 +53,12 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
-        17,
-        7,
-        13
+        19
       ],
       "winning_topics": [
-        "Smart Pantry Management",
-        "Winter Emergency Preparedness",
-        "Gift Card Strategies"
+        "How to Enjoy a Strawberry Danish Kringle Without the Sticky Cleanup",
+        "Maximize Your Square Footage: Kitchen Banquettes with Hidden Storage",
+        "Brighten Your Workspace: The Best Under-Cabinet Lighting for 2026"
       ],
       "avg_retention_pct": 0.0
     },
@@ -68,14 +66,14 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        19,
-        13
+        19
       ],
       "winning_topics": [
-        "Rural Renewal & Local Energy",
-        "Winter Emergency Preparedness"
+        "How to Enjoy a Strawberry Danish Kringle Without the Sticky Cleanup",
+        "Smart Home Sanity: Maintaining a Clean Pet Household Amid Tech Shifts",
+        "The Practical Guide to Crafting All-Natural Soap at Home"
       ],
-      "avg_retention_pct": 2.17
+      "avg_retention_pct": 0.0
     },
     "ehd": {
       "caption_style": "practical_checklist",
@@ -93,12 +91,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-21T12:59:20Z",
+    "updated_at": "2026-12-23T12:20:34Z",
     "winning_angles": [
-      "Urgent product recalls and safety alerts (e.g., medicine vials)",
-      "Legal and policy shifts affecting property and pet ownership",
-      "Debunking marketing myths in pet nutrition (e.g., raw diet risks)",
-      "Protecting pets from external environmental threats like invasive species"
+      "Urgent safety alerts regarding product recalls",
+      "Policy and legal changes impacting pet owners",
+      "Health-focused warnings about pet nutrition and environment",
+      "Actionable verification steps for pet-related services"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -109,7 +107,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [Subject] [Action/Risk]?",
-    "avg_score": 0.24
+    "hook_template": "Quick U.S. check: is your [specific item/environment] [potential risk/safety concern]?",
+    "avg_score": 0.19
   }
 }
