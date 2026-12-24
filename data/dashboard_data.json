@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T10:06:00Z",
+  "generated_at": "2026-12-24T18:06:08Z",
   "summary": {
-    "total_reels_posted": 300,
+    "total_reels_posted": 304,
     "total_photo_posts": 0,
     "total_pins_posted": 0,
-    "total_bluesky_posted": 45,
+    "total_bluesky_posted": 47,
     "total_replies_sent": 0
   },
   "channels": [
@@ -13,7 +13,7 @@
       "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 76,
+      "posts_count": 77,
       "preferred_layout": "split_headline"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
-      "posts_count": 75,
+      "posts_count": 76,
       "preferred_layout": "alert_banner"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Clean & Cozy Hacks",
       "mode": "reel",
       "voice": "bm_george",
-      "posts_count": 75,
+      "posts_count": 76,
       "preferred_layout": "checklist_overlay"
     },
     {
@@ -45,7 +45,7 @@
       "name": "Smart Kitchen & Living",
       "mode": "reel",
       "voice": "bm_lewis",
-      "posts_count": 74,
+      "posts_count": 75,
       "preferred_layout": "split_headline"
     },
     {
@@ -78,8 +78,8 @@
     "status": "ok",
     "site": "son",
     "live_url": "https://son.goatcounter.com/",
-    "visits_7d": 117,
-    "pageviews_7d": 117,
+    "visits_7d": 119,
+    "pageviews_7d": 119,
     "daily": [
       {
         "date": "2026-11-25",
@@ -203,8 +203,8 @@
       },
       {
         "date": "2026-12-19",
-        "visits": 16,
-        "views": 16
+        "visits": 14,
+        "views": 14
       },
       {
         "date": "2026-12-20",
@@ -228,8 +228,8 @@
       },
       {
         "date": "2026-12-24",
-        "visits": 14,
-        "views": 14
+        "visits": 16,
+        "views": 16
       },
       {
         "date": "2026-12-25",
@@ -246,7 +246,7 @@
       {
         "country": "United States",
         "code": "US",
-        "count": 75
+        "count": 76
       },
       {
         "country": "Sweden",
@@ -256,7 +256,7 @@
       {
         "country": "Ireland",
         "code": "IE",
-        "count": 12
+        "count": 13
       },
       {
         "country": "Canada",
@@ -272,7 +272,7 @@
     "devices": [
       {
         "device": "Desktop",
-        "count": 92
+        "count": 94
       },
       {
         "device": "Mobile",
@@ -283,7 +283,40 @@
         "count": 7
       }
     ],
-    "referrers": [],
+    "referrers": [
+      {
+        "name": "www.facebook.com",
+        "count": 45
+      },
+      {
+        "name": "fb_reel_chd",
+        "count": 29
+      },
+      {
+        "name": "fb_reel_dpa",
+        "count": 15
+      },
+      {
+        "name": "(direct)",
+        "count": 11
+      },
+      {
+        "name": "fb_reel_cch",
+        "count": 11
+      },
+      {
+        "name": "www.facebook.com",
+        "count": 5
+      },
+      {
+        "name": "bluesky",
+        "count": 2
+      },
+      {
+        "name": "Google",
+        "count": 1
+      }
+    ],
     "top_pages": [
       {
         "path": "/",
@@ -309,6 +342,11 @@
         "path": "/articles/baking-jennifer-garner-s-cloud-cookies-without-the-kitchen-chaos-248fe9.html",
         "title": "Baking Jennifer Garner’s Cloud Cookies Without the Kitchen Chaos | Cozy Home Dispatch",
         "views": 4
+      },
+      {
+        "path": "/articles/pet-evacuation-go-bag-checklist-wildfire-hurricane-prep-for-u-s-homes-111bef.html",
+        "title": "Pet Evacuation Go Bag Checklist: Wildfire & Hurricane Prep for U.S. Homes | Cozy Home Dispatch",
+        "views": 2
       },
       {
         "path": "/articles/post-holiday-pantry-purge-organizing-your-kitchen-for-a-greener-new-year-588382.html",
@@ -378,11 +416,6 @@
       {
         "path": "/articles/turn-mealtime-into-enrichment-how-to-choose-the-right-snuffle-mat-6d54bc.html",
         "title": "Turn Mealtime Into Enrichment: How to Choose the Right Snuffle Mat | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/smart-household-strategies-to-lower-high-living-costs-in-northern-climat-778251.html",
-        "title": "Smart Household Strategies to Lower High Living Costs in Northern Climates | Cozy Home Dispatch",
         "views": 2
       }
     ]
@@ -574,11 +607,53 @@
     },
     {
       "date": "2026-12-24",
-      "fb_posts": 8,
-      "social_posts": 1
+      "fb_posts": 12,
+      "social_posts": 3
     }
   ],
   "recent_activity": [
+    {
+      "platform": "bluesky",
+      "channel": "bluesky",
+      "title": "rss-43435885",
+      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n5giyk3bsd2r",
+      "posted_at": "2026-12-24T16:31:23Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "skl",
+      "title": "evergreen-2026-12-24-seo-ready-002",
+      "url": "https://www.facebook.com/1412863101919331_122114120283570775",
+      "posted_at": "2026-12-24T13:26:04Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "evergreen-2026-12-24-seo-ready-002",
+      "url": "https://www.facebook.com/1474187715782270_122108294073582136",
+      "posted_at": "2026-12-24T13:23:59Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "rss-739b20ad",
+      "url": "https://www.facebook.com/1453603421175844_122109404259577241",
+      "posted_at": "2026-12-24T13:21:40Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "evergreen-2026-12-24-seo-ready-002",
+      "url": "https://www.facebook.com/1482554574945279_122108400195581730",
+      "posted_at": "2026-12-24T13:18:54Z"
+    },
+    {
+      "platform": "bluesky",
+      "channel": "bluesky",
+      "title": "rss-746165d5",
+      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n5fxwv2ku52v",
+      "posted_at": "2026-12-24T11:26:14Z"
+    },
     {
       "platform": "facebook",
       "channel": "skl",
@@ -711,48 +786,6 @@
       "title": "rss-2c9f7034",
       "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n5dyjzvadd2d",
       "posted_at": "2026-12-23T16:31:37Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-8e2001d5",
-      "url": "https://www.facebook.com/1412863101919331_122113643235570775",
-      "posted_at": "2026-12-23T13:26:16Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "cch",
-      "title": "rss-8e2001d5",
-      "url": "https://www.facebook.com/1474187715782270_122107758003582136",
-      "posted_at": "2026-12-23T13:23:59Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "dpa",
-      "title": "rss-a6dc40ba",
-      "url": "https://www.facebook.com/1453603421175844_122108993385577241",
-      "posted_at": "2026-12-23T13:21:31Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "chd",
-      "title": "rss-8e2001d5",
-      "url": "https://www.facebook.com/1482554574945279_122108047905581730",
-      "posted_at": "2026-12-23T13:18:52Z"
-    },
-    {
-      "platform": "bluesky",
-      "channel": "bluesky",
-      "title": "rss-735cf831",
-      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n5dhh7qzf32f",
-      "posted_at": "2026-12-23T11:25:49Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-fdd03d3f",
-      "url": "https://www.facebook.com/1412863101919331_122113502253570775",
-      "posted_at": "2026-12-23T07:32:31Z"
     }
   ],
   "visual_qa": {
