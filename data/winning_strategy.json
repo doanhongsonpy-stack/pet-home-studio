@@ -1,19 +1,20 @@
 {
-  "updated_at": "2026-12-25T12:14:12Z",
+  "updated_at": "2026-12-27T11:49:09Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        7,
         19,
-        13
+        0,
+        1,
+        18
       ],
       "winning_topics": [
-        "Cat behavior and furniture",
-        "Christmas tree cost savings",
-        "Pet-safe houseplants"
+        "Wildlife Conservation",
+        "Kitchen Efficiency",
+        "Local Safety"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,16 +22,14 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        1,
+        18,
         19,
-        13,
-        7
+        1
       ],
       "winning_topics": [
-        "Holiday Stress Management",
-        "Pet Safety and Toxic Plants",
-        "Product Recalls",
-        "Animal Rescue and Adoptions"
+        "New Camouflaged Walking Mud Spider Identified",
+        "Wildlife Conservation and Safety",
+        "Arctic Caribou Health Crisis"
       ],
       "avg_retention_pct": 0.0
     },
@@ -54,13 +53,14 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
+        18,
         19,
         1
       ],
       "winning_topics": [
-        "NYC Delivery Rules",
-        "Mid-Century Kitchen Makeover",
-        "Post-Holiday Pantry Purge"
+        "Product Recalls & Safety",
+        "Home Organization",
+        "Bedroom Essentials"
       ],
       "avg_retention_pct": 0.0
     },
@@ -69,11 +69,13 @@
       "hook_style": "myth_buster",
       "best_hours_utc": [
         19,
-        7
+        1,
+        18
       ],
       "winning_topics": [
-        "New NYC Delivery Rules",
-        "Post-Holiday Pantry Purge"
+        "Laundry Room Organization",
+        "Bedding Essentials",
+        "Food Safety Recalls"
       ],
       "avg_retention_pct": 0.0
     },
@@ -93,12 +95,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-25T12:14:12Z",
+    "updated_at": "2026-12-27T11:49:09Z",
     "winning_angles": [
-      "Urgent safety recalls and product warnings",
-      "Legal and policy shifts impacting pet ownership",
-      "Verifying the legitimacy of charities and donations",
-      "Hidden environmental threats like bacteria or invasive species"
+      "Consumer safety alerts and product recalls",
+      "Verification of charitable donations and shelter legitimacy",
+      "Legal and policy shifts affecting property and pet ownership",
+      "Scientific advancements in pet and wildlife protection"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -109,7 +111,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [Subject] [Action/Condition]?",
-    "avg_score": 0.18
+    "hook_template": "Quick U.S. check: is your [Subject] [Safety/Legitimacy Status]?",
+    "avg_score": 0.1
   }
 }
