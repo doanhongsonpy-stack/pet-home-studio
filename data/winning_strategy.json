@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:49:09Z",
+  "updated_at": "2026-12-29T13:33:44Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
@@ -7,14 +7,13 @@
       "hook_style": "question",
       "best_hours_utc": [
         19,
-        0,
-        1,
-        18
+        7,
+        8
       ],
       "winning_topics": [
-        "Wildlife Conservation",
-        "Kitchen Efficiency",
-        "Local Safety"
+        "Wildlife and Pet Protection",
+        "Global Infrastructure and Pet Safety",
+        "Budget Household Maintenance"
       ],
       "avg_retention_pct": 0.0
     },
@@ -22,14 +21,14 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        18,
-        19,
-        1
+        23,
+        8,
+        19
       ],
       "winning_topics": [
-        "New Camouflaged Walking Mud Spider Identified",
-        "Wildlife Conservation and Safety",
-        "Arctic Caribou Health Crisis"
+        "Environmental Safety",
+        "Wildlife Protection",
+        "Rescue Initiatives"
       ],
       "avg_retention_pct": 0.0
     },
@@ -53,14 +52,12 @@
       "preferred_layout": "checklist_overlay",
       "hook_style": "number_list",
       "best_hours_utc": [
-        18,
-        19,
+        23,
         1
       ],
       "winning_topics": [
-        "Product Recalls & Safety",
-        "Home Organization",
-        "Bedroom Essentials"
+        "Smart Kitchen Strategies",
+        "Food Safety and Recalls"
       ],
       "avg_retention_pct": 0.0
     },
@@ -68,14 +65,15 @@
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        19,
-        1,
-        18
+        23,
+        7,
+        8,
+        13
       ],
       "winning_topics": [
-        "Laundry Room Organization",
-        "Bedding Essentials",
-        "Food Safety Recalls"
+        "Smart Kitchen Strategies for Rising Living Costs",
+        "Smart Household Maintenance",
+        "Managing Household Costs for Pet Parents"
       ],
       "avg_retention_pct": 0.0
     },
@@ -95,12 +93,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-27T11:49:09Z",
+    "updated_at": "2026-12-29T13:33:44Z",
     "winning_angles": [
-      "Consumer safety alerts and product recalls",
-      "Verification of charitable donations and shelter legitimacy",
-      "Legal and policy shifts affecting property and pet ownership",
-      "Scientific advancements in pet and wildlife protection"
+      "Urgent consumer advocacy and safety alerts regarding pet food and supplies",
+      "Intersection of environmental policy/legal shifts and backyard pet safety",
+      "Evidence-based debunking of marketing claims vs. nutritional reality",
+      "Integration of emerging technology (DNA tracking) in local wildlife and pet protection"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -111,7 +109,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [Subject] [Safety/Legitimacy Status]?",
-    "avg_score": 0.1
+    "hook_template": "Quick U.S. check: is your [specific pet/home item] [potential risk/safety concern]? [Actionable advice or context] to ensure [desired outcome].",
+    "avg_score": 0.08
   }
 }
