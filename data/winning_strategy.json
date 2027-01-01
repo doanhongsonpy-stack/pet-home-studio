@@ -1,19 +1,21 @@
 {
-  "updated_at": "2026-12-31T13:07:24Z",
+  "updated_at": "2027-01-01T13:40:45Z",
   "global_notes": "Baseline 4-layout rotation with 3 B-roll clips and 3-second hook cadence.",
   "channels": {
     "chd": {
       "preferred_layout": "split_headline",
       "hook_style": "question",
       "best_hours_utc": [
-        13,
+        20,
+        1,
         7,
         19
       ],
       "winning_topics": [
-        "Streamlined Entryway Systems",
-        "Sustainable Home Ecosystems",
-        "Pet Water Safety"
+        "Safety Alerts and Recalls",
+        "Kitchen Tips and Culinary Wisdom",
+        "Environmental Sustainability",
+        "Conservation and Wildlife"
       ],
       "avg_retention_pct": 0.0
     },
@@ -21,13 +23,12 @@
       "preferred_layout": "alert_banner",
       "hook_style": "urgent_tip",
       "best_hours_utc": [
-        1,
-        20
+        19,
+        1
       ],
       "winning_topics": [
-        "Wildlife Conservation and Your Pet",
-        "Golden Retriever Behavior",
-        "Coconut Oil for Dry Skin"
+        "Pet Health and Recovery",
+        "Wildlife Status and Conservation"
       ],
       "avg_retention_pct": 0.0
     },
@@ -52,24 +53,24 @@
       "hook_style": "number_list",
       "best_hours_utc": [
         1,
-        19
+        7
       ],
       "winning_topics": [
-        "Kitchen Efficiency",
-        "Pantry Space Optimization"
+        "Kitchen Wisdom: The Best Pro Tips We Gathered From Chefs This Year",
+        "The Pantry Efficiency Guide: Using High-Quality Ice Cream as a Custard Shortcut"
       ],
-      "avg_retention_pct": 0.0
+      "avg_retention_pct": 61.5
     },
     "skl": {
       "preferred_layout": "split_headline",
       "hook_style": "myth_buster",
       "best_hours_utc": [
-        19,
-        1
+        2,
+        20
       ],
       "winning_topics": [
-        "Pantry Space and Budget",
-        "Galley Kitchen Efficiency"
+        "Downsizing Your Household",
+        "Safety Alert: Vevor Children’s Ride-on Toys Recalled"
       ],
       "avg_retention_pct": 0.0
     },
@@ -89,12 +90,12 @@
     }
   },
   "bluesky": {
-    "updated_at": "2026-12-31T13:07:24Z",
+    "updated_at": "2027-01-01T13:40:45Z",
     "winning_angles": [
-      "Immediate safety alerts regarding product recalls and contamination",
-      "Legal and policy shifts affecting property management and pet safety",
-      "Debunking marketing myths around pet nutrition and hygiene",
-      "Actionable advice for donation safety and community involvement"
+      "DIY and craft safety hazards for indoor pets",
+      "Actionable alerts regarding pet food recalls and donation safety",
+      "Legal and policy shifts affecting backyard property management",
+      "Practical life hacks using pet supplies for human safety"
     ],
     "best_hashtags": [
       "#PetSafety",
@@ -105,7 +106,7 @@
       "pet",
       "home"
     ],
-    "hook_template": "Quick U.S. check: is your [Subject] [Risk/Hazard]?",
+    "hook_template": "Quick U.S. check: is your [Subject] [Problem/Risk]?",
     "avg_score": 0.06
   }
 }
