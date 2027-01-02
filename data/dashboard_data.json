@@ -1,10 +1,10 @@
 {
-  "generated_at": "2027-01-02T02:05:54Z",
+  "generated_at": "2027-01-02T10:05:52Z",
   "summary": {
-    "total_reels_posted": 508,
+    "total_reels_posted": 512,
     "total_photo_posts": 0,
     "total_pins_posted": 0,
-    "total_bluesky_posted": 79,
+    "total_bluesky_posted": 80,
     "total_replies_sent": 0
   },
   "channels": [
@@ -13,7 +13,7 @@
       "name": "Cozy Home Dispatch",
       "mode": "reel",
       "voice": "af_heart",
-      "posts_count": 128,
+      "posts_count": 129,
       "preferred_layout": "split_headline"
     },
     {
@@ -21,7 +21,7 @@
       "name": "Dog Parent Dispatch",
       "mode": "reel",
       "voice": "am_michael",
-      "posts_count": 127,
+      "posts_count": 128,
       "preferred_layout": "alert_banner"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Clean & Cozy Hacks",
       "mode": "reel",
       "voice": "bm_george",
-      "posts_count": 127,
+      "posts_count": 128,
       "preferred_layout": "checklist_overlay"
     },
     {
@@ -45,7 +45,7 @@
       "name": "Smart Kitchen & Living",
       "mode": "reel",
       "voice": "bm_lewis",
-      "posts_count": 126,
+      "posts_count": 127,
       "preferred_layout": "split_headline"
     },
     {
@@ -78,8 +78,8 @@
     "status": "ok",
     "site": "son",
     "live_url": "https://son.goatcounter.com/",
-    "visits_7d": 89,
-    "pageviews_7d": 89,
+    "visits_7d": 92,
+    "pageviews_7d": 92,
     "daily": [
       {
         "date": "2026-12-04",
@@ -203,8 +203,8 @@
       },
       {
         "date": "2026-12-28",
-        "visits": 10,
-        "views": 10
+        "visits": 8,
+        "views": 8
       },
       {
         "date": "2026-12-29",
@@ -228,8 +228,8 @@
       },
       {
         "date": "2027-01-02",
-        "visits": 6,
-        "views": 6
+        "visits": 9,
+        "views": 9
       },
       {
         "date": "2027-01-03",
@@ -246,7 +246,7 @@
       {
         "country": "United States",
         "code": "US",
-        "count": 53
+        "count": 56
       },
       {
         "country": "Sweden",
@@ -277,11 +277,11 @@
     "devices": [
       {
         "device": "Desktop",
-        "count": 76
+        "count": 78
       },
       {
         "device": "Tablet",
-        "count": 7
+        "count": 8
       },
       {
         "device": "Mobile",
@@ -291,11 +291,11 @@
     "referrers": [
       {
         "name": "www.facebook.com",
-        "count": 36
+        "count": 37
       },
       {
         "name": "fb_reel_dpa",
-        "count": 16
+        "count": 17
       },
       {
         "name": "fb_reel_chd",
@@ -307,7 +307,7 @@
       },
       {
         "name": "(direct)",
-        "count": 7
+        "count": 8
       },
       {
         "name": "www.facebook.com",
@@ -322,12 +322,17 @@
       {
         "path": "/",
         "title": "Cozy Home Dispatch — U.S. Pet Care, Home Living & Breaking Briefings",
-        "views": 7
+        "views": 8
       },
       {
         "path": "/articles/beulaville-animal-rescue-receives-vital-grant-for-local-pet-welfare-6a5b99.html",
         "title": "Beulaville Animal Rescue Receives Vital Grant for Local Pet Welfare | Cozy Home Dispatch",
         "views": 4
+      },
+      {
+        "path": "/articles/red-wolf-conservation-why-north-carolina-pet-owners-must-stay-alert-389434.html",
+        "title": "Red Wolf Conservation: Why North Carolina Pet Owners Must Stay Alert | Cozy Home Dispatch",
+        "views": 2
       },
       {
         "path": "/articles/the-sheet-pan-system-revitalizing-weeknight-chicken-with-harissa-and-cab-29a182.html",
@@ -412,11 +417,6 @@
       {
         "path": "/articles/understanding-the-snap-why-dogs-react-and-how-to-rebuild-trust-6efbca.html",
         "title": "Understanding the Snap: Why Dogs React and How to Rebuild Trust | Cozy Home Dispatch",
-        "views": 2
-      },
-      {
-        "path": "/articles/preparing-your-pet-for-extreme-weather-lessons-from-global-storm-pattern-79fe85.html",
-        "title": "Preparing Your Pet for Extreme Weather: Lessons from Global Storm Patterns | Cozy Home Dispatch",
         "views": 2
       }
     ]
@@ -607,11 +607,46 @@
     },
     {
       "date": "2027-01-02",
-      "fb_posts": 8,
-      "social_posts": 0
+      "fb_posts": 12,
+      "social_posts": 1
     }
   ],
   "recent_activity": [
+    {
+      "platform": "facebook",
+      "channel": "skl",
+      "title": "rss-c8056ae5",
+      "url": "https://www.facebook.com/1412863101919331_122117522043570775",
+      "posted_at": "2027-01-02T07:24:15Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "cch",
+      "title": "rss-c8056ae5",
+      "url": "https://www.facebook.com/1474187715782270_122111711307582136",
+      "posted_at": "2027-01-02T07:22:29Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "dpa",
+      "title": "rss-9e61a3a2",
+      "url": "https://www.facebook.com/1453603421175844_122112170649577241",
+      "posted_at": "2027-01-02T07:20:39Z"
+    },
+    {
+      "platform": "facebook",
+      "channel": "chd",
+      "title": "rss-c8056ae5",
+      "url": "https://www.facebook.com/1482554574945279_122110956873581730",
+      "posted_at": "2027-01-02T07:18:18Z"
+    },
+    {
+      "platform": "bluesky",
+      "channel": "bluesky",
+      "title": "rss-fc7d12b0",
+      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n63os3dlfy2j",
+      "posted_at": "2027-01-02T02:41:04Z"
+    },
     {
       "platform": "facebook",
       "channel": "skl",
@@ -751,41 +786,6 @@
       "title": "rss-27cac0a6",
       "url": "https://www.facebook.com/1474187715782270_122111497203582136",
       "posted_at": "2027-01-01T13:24:10Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "dpa",
-      "title": "rss-58bcae3f",
-      "url": "https://www.facebook.com/1453603421175844_122111961249577241",
-      "posted_at": "2027-01-01T13:21:34Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "chd",
-      "title": "rss-58bcae3f",
-      "url": "https://www.facebook.com/1482554574945279_122110767873581730",
-      "posted_at": "2027-01-01T13:18:40Z"
-    },
-    {
-      "platform": "bluesky",
-      "channel": "bluesky",
-      "title": "rss-58bcae3f",
-      "url": "https://bsky.app/profile/did:plc:xljnppdl55c5wcvqr62vhvfl/post/3n627ztdt7e23",
-      "posted_at": "2027-01-01T12:44:17Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "skl",
-      "title": "rss-2f8d960f",
-      "url": "https://www.facebook.com/1412863101919331_122117092113570775",
-      "posted_at": "2027-01-01T07:23:26Z"
-    },
-    {
-      "platform": "facebook",
-      "channel": "cch",
-      "title": "rss-2f8d960f",
-      "url": "https://www.facebook.com/1474187715782270_122111415495582136",
-      "posted_at": "2027-01-01T07:21:39Z"
     }
   ],
   "visual_qa": {
